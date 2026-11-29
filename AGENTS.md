@@ -62,18 +62,35 @@ $ uv run ruff check
 
 ### Type check
 
+Check the repository scripts, plugins, shared modules, and committed portable exports on the project interpreter.
+
 ```console
-$ uv run ty check
+$ uv run --frozen ty check
 ```
 
-Plugin scripts and `shared/` also check against their Python 3.14 floor
-([PYTHON.md](.github/PYTHON.md#two-floors)):
+The plugins, shared helpers, and portable exports also target Python 3.14. Install the locked plugin-check group in a disposable 3.14 environment for the floor check. [Python support](.github/PYTHON.md#two-floors)
 
 ```console
-$ uv run ty check \
+$ plugin_env=$(mktemp -d) && uv venv \
+    --no-project \
+    --python 3.14 \
+    "$plugin_env"
+```
+
+```console
+$ uv export \
+    --frozen \
+    --only-group plugin-check \
+    --no-emit-project | uv pip sync \
+    --python "$plugin_env/bin/python" \
+    -
+```
+
+```console
+$ "$plugin_env/bin/ty" check \
+    --python "$plugin_env/bin/python" \
     --python-version 3.14 \
-    plugins \
-    shared
+    plugins shared .agents/skills
 ```
 
 ### Test

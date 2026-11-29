@@ -5,14 +5,18 @@ requires-python = ">=3.15"
 
 [dependency-groups]
 dev = [
+    {include-group = "plugin-check"},
     "ruff>=0.17.3",
-    "ty>=0.0.93",
-    "pytest>=9.0",
     "pydantic>=2.0",
     "rich>=13.0",
     "typer>=0.15",
     "pyyaml>=6.0",
 ]
+
+plugin-check = ["pytest>=9.0", "ty==0.0.113"]
+
+[tool.uv.exclude-newer-package]
+ty = false
 
 [tool.ruff]
 line-length = 100
@@ -20,7 +24,7 @@ target-version = "py315"
 # User projects receive the templates; their style is the user's, not ours.
 extend-exclude = [".agents", "plugins/pytest-optimizer/templates"]
 # Plugin code runs under the user's python3, not this project's interpreter.
-per-file-target-version = { "plugins/**/*.py" = "py314", "shared/*.py" = "py314" }
+per-file-target-version = { ".agents/skills/**/*.py" = "py314", "plugins/**/*.py" = "py314", "shared/*.py" = "py314" }
 
 [tool.ruff.lint]
 select = ["ALL"]
@@ -40,8 +44,7 @@ ignore = [
 convention = "numpy"
 
 [tool.ty.src]
-include = ["scripts", "plugins", "shared"]
-exclude = ["plugins/pytest-optimizer/templates"]
+include = ["scripts", "plugins", "shared", ".agents/skills"]
 
 [tool.ty.environment]
 # Scripts import their siblings as top-level modules, as `python3 <script>` does.
