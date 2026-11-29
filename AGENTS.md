@@ -62,18 +62,35 @@ $ uv run ruff check
 
 ### Type check
 
+Check the repository scripts, plugins, shared modules, and committed portable exports on the project interpreter.
+
 ```console
-$ uv run ty check
+$ uv run --frozen ty check
 ```
 
-Plugin scripts and `shared/` also check against their Python 3.14 floor
-([PYTHON.md](.github/PYTHON.md#two-floors)):
+The plugins, shared helpers, and portable exports also target Python 3.14. Install the locked plugin-check group in a disposable 3.14 environment for the floor check. [Python support](.github/PYTHON.md#two-floors)
 
 ```console
-$ uv run ty check \
+$ plugin_env=$(mktemp -d) && uv venv \
+    --no-project \
+    --python 3.14 \
+    "$plugin_env"
+```
+
+```console
+$ uv export \
+    --frozen \
+    --only-group plugin-check \
+    --no-emit-project | uv pip sync \
+    --python "$plugin_env/bin/python" \
+    -
+```
+
+```console
+$ "$plugin_env/bin/ty" check \
+    --python "$plugin_env/bin/python" \
     --python-version 3.14 \
-    plugins \
-    shared
+    plugins shared .agents/skills
 ```
 
 ### Test
@@ -377,3 +394,20 @@ template lives in one reference file.
 Completed `goal-planner` handoffs may omit empty sections and end after the
 artifact, compact status, and material gaps. They need no next-step panel;
 ask only for a decision needed to finish the requested handoff.
+
+## Python typing
+
+Give callers the most precise signature that covers supported behavior. Use
+`object` for a parameter only when every value is valid or when the function
+accepts unknown input for validation. Narrow unknown values before using them.
+Reserve `Any` for an inherently dynamic interface where Python cannot express
+the input contract. Explain the reason there and keep unchecked values out of
+the rest of the API.
+
+Before weakening a type, inspect real callers and try a precise alternative.
+A union can describe known alternatives, a protocol can name the operations a
+caller must provide, and a type parameter can preserve the relationship between
+an input and its result. Try both a supported call and a plausible misuse with
+ty. Check what downstream callers infer, whether the error is understandable,
+and whether existing valid calls still work. Never widen a type, cast a value,
+or suppress a diagnostic solely to make the checker pass.
