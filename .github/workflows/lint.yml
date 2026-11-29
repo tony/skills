@@ -40,10 +40,10 @@ jobs:
         run: uv sync --frozen --group dev
 
       - name: Ruff check
-        run: uv run ruff check
+        run: uv run --frozen ruff check
 
       - name: Ruff format
-        run: uv run ruff format --check
+        run: uv run --frozen ruff format --check
 
       - name: Type check
         run: uv run --frozen ty check
@@ -61,7 +61,7 @@ jobs:
           --config 'extend-exclude=[]' .agents/skills plugins/pytest-optimizer/templates
 
       - name: Tests
-        run: uv run pytest -q
+        run: uv run --frozen pytest -q
 
       - name: Test plugin scripts on Python 3.14
         run: uv run --no-project --isolated --python 3.14 --with pytest pytest -q plugins
