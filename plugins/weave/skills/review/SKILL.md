@@ -59,7 +59,7 @@ Present the plan and wait for approval, then exit plan mode (`ExitPlanMode`). If
 
 Follow `../../references/ensemble-core.md` (Start the session) with `--command review`. It asks each unresolved setting through `AskUserQuestion`.
 
-Build the context packet per `ensemble-core.md` (Context packet), using the approved plan to choose what goes in. Run `context --full-diff` so external reviewers get the diff. Lead with conventions, the changed files with their diff stats, and key snippets of modified code. Known unknowns name the parts of the diff that are hard to review without more context.
+Build the context packet per `ensemble-core.md` (Context packet), using the approved plan to choose what goes in. Run `context` without `--full-diff`, and put no diff text or snippet of modified code in the packet: each reviewer writes its ownership derivation from `<base>` before it reads the change. Lead with conventions and the changed files with their diff stats. Known unknowns name the changed files that are hard to review without more context.
 
 ---
 
@@ -75,7 +75,7 @@ The shared worker prompt body is:
 
 > <the focus from $ARGUMENTS, or: Review the changes on this branch for bugs, security issues, and convention violations.>
 >
-> Perform a thorough code review of the changes on this branch compared to <base>. Read `git show <base>:REVIEW.md` when present alongside the CLAUDE.md or AGENTS.md at the repo root, and derive expected rule ownership from `<base>` (`git show <base>:<path>`) before reading `<head>` files; then read the pull request description or commit messages alongside the diff (`git diff <base>...HEAD`).
+> Perform a thorough code review of the changes on this branch compared to <base>. Read `git show <base>:REVIEW.md` when present alongside the CLAUDE.md or AGENTS.md at the repo root, and derive expected rule ownership from `<base>` (`git show <base>:<path>`). Write that derivation down before you run `git diff` or read a `<head>` file: the rule each changed file belongs to, the module that owns it, and its sibling entry points. Only then read the pull request description or commit messages alongside the diff (`git diff <base>...HEAD`), and report where the change departs from the derivation.
 >
 > Review for:
 > 1. **Bugs and logic errors**: incorrect behavior, edge cases, off-by-one errors, partial multi-step failures
