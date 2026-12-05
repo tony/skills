@@ -45,13 +45,13 @@ $ python3 <engine> context \
     --full-diff
 ```
 
-It returns `repo`, `trunk`, `base`, `branch`, `commits` on the branch, and the diff stat and full diff in `markdown`. `base` is `origin/<trunk>` as last fetched, else the local trunk, so the comparison may be stale; say so in the plan. When `repo` is false there is nothing to review: reply in one sentence, with no local paths, that `review` needs a git repository with commits, add one line telling the user to run it from a project checkout, and stop. Read the project's CLAUDE.md / AGENTS.md as well.
+It returns `repo`, `trunk`, `base`, `branch`, `commits` on the branch, and the diff stat and full diff in `markdown`. `base` is `origin/<trunk>` as last fetched, else the local trunk, so the comparison may be stale; say so in the plan. When `repo` is false there is nothing to review: reply in one sentence, with no local paths, that `review` needs a git repository with commits, add one line telling the user to run it from a project checkout, and stop. Read the project's CLAUDE.md / AGENTS.md and, when present, `REVIEW.md` from `base` (`git show <base>:REVIEW.md`) so `<head>` edits to review policy do not weaken review of the branch itself.
 
 The plan must contain:
 
 1. **Branch summary**: what the branch does, from the commits and diff stats
 2. **Review focus areas**: the highest-risk or most complex files and changes
-3. **Relevant conventions**: the CLAUDE.md / AGENTS.md rules that bear on the changes
+3. **Relevant conventions**: the CLAUDE.md, AGENTS.md, and `<base>:REVIEW.md` rules that bear on the changes
 4. **Known concerns**: areas the user flagged, and risky patterns in the diff (large functions, missing tests, API changes)
 5. **Prompt strategy**: what each reviewer's prompt should emphasize
 
@@ -79,24 +79,24 @@ The shared worker prompt body is:
 
 > <the focus from $ARGUMENTS, or: Review the changes on this branch for bugs, security issues, and convention violations.>
 >
-> Perform a thorough code review of the changes on this branch compared to <base>. The context packet holds the diff; run `git diff <base>...HEAD` for more. Read the CLAUDE.md or AGENTS.md at the repo root for project conventions.
+> Perform a thorough code review of the changes on this branch compared to <base>. Read `git show <base>:REVIEW.md` when present alongside the CLAUDE.md or AGENTS.md at the repo root, and derive expected rule ownership from `<base>` (`git show <base>:<path>`) before reading `<head>` files; then read the pull request description or commit messages alongside the diff (`git diff <base>...HEAD`).
 >
 > Review for:
-> 1. **Bugs and logic errors**: incorrect behavior, edge cases, off-by-one errors
+> 1. **Bugs and logic errors**: incorrect behavior, edge cases, off-by-one errors, partial multi-step failures
 > 2. **Security issues**: injection, XSS, unsafe deserialization, secrets in code
-> 3. **Project convention violations**: check against CLAUDE.md/AGENTS.md
-> 4. **Code quality**: duplication, unclear naming, missing error handling
-> 5. **Test coverage gaps**: new code paths without tests
+> 3. **Project convention and boundary violations**: check against CLAUDE.md, AGENTS.md, and `<base>:REVIEW.md`; before flagging architecture placement, state the strongest case that the change is a boundary adapter or a single-PR ownership transfer leaving one source of truth, and explain why that case fails
+> 4. **Code quality**: duplicated domain rules, unclear naming, silent error swallowing, unverified type suppressions
+> 5. **Test coverage gaps**: new code paths or bug fixes lacking regression tests that fail without the production fix
 >
 > For each issue found, report:
 > - Severity: Critical / Important / Suggestion
 > - File and line: exact location
-> - Description: what the issue is
-> - Recommendation: how to fix it, with the evidence it rests on
+> - Description: what the issue is, quoting the violated rule or failing input
+> - Recommendation: how to fix it, with the evidence it rests on and, for Critical blockers, a concrete command, test result, or source observation that would prove the finding wrong
 >
 > State only what the code you read shows. A value seen once (a delay, a limit) is not a rate or a guarantee. Behavior that depends on code or a contract you did not see (client defaults, server handling, idempotency) is unknown: say so, and make any recommendation that relies on it conditional.
 >
-> Report an issue only when it cites file:line and a reason another reviewer or the judge can check; drop any issue that cannot be checked.
+> Report an issue only when it cites file:line and a reason another reviewer or the judge can check; drop any issue that cannot be checked. Set no minimum finding count and force no severity slots; a clean change has zero findings.
 >
 > Use plain bullets with no bold.
 >
@@ -116,11 +116,11 @@ Apply `ensemble-core.md` (Blind judging, Synthesis protocol) and `references/con
 | Specificity | 2x | Exact file/line, reproducible issue |
 | Severity calibration | 2x | Critical is truly critical, not inflated |
 | Actionability | 1x | Clear fix recommendations |
-| Convention coverage | 1x | Checks project-specific rules from CLAUDE.md |
+| Convention coverage | 1x | Checks project-specific rules from CLAUDE.md, AGENTS.md, and `<base>:REVIEW.md` |
 
 These weights are this plugin's own convention, like the default rubric.
 
-Put these verification instructions in the judge's brief. Read the file and line of each reported issue to confirm it exists, check that a "Critical" has a real impact (exploitable or crash-worthy), and check each convention violation against the cited rule. A claim that rests on an unknown contract stays in Summary, not Verified Issues or the blocker count, and a recommendation that relies on it is conditional on it. A verified generic defect does not verify every example of it. Missing input validation is a defect only when a known contract forbids those inputs. When the project has no test runner, propose test behavior without choosing a framework.
+Put these verification instructions in the judge's brief. Read the file and line of each reported issue to confirm it exists, check that a "Critical" has a real impact (exploitable, crash-worthy, or a material boundary/contract break with a concrete falsifying check named), and check each convention or placement claim against `<base>:REVIEW.md` and the branch's stated rationale (weighing boundary adapters and single-PR ownership transfers). Enforce no finding count or severity quotas. A claim that rests on an unknown contract stays in Summary, not Verified Issues or the blocker count, and a recommendation that relies on it is conditional on it. A verified generic defect does not verify every example of it. Missing input validation is a defect only when a known contract forbids those inputs. When the project has no test runner, propose test behavior without choosing a framework.
 
 ### Deduplicate and calibrate severity
 
