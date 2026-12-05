@@ -2,6 +2,8 @@
 
 Posture: `experimental` (repair asymmetric contracts, stale skill prose, or leaky boundaries at the owning module and regenerate portable exports in the same pull request).
 
+A posture tells a reviewer how to treat a compatibility shim, meaning code kept only so an older caller keeps working. `experimental`: the public interface can still change between releases. Repair a wrong boundary at its owner and update callers in the same change. A shim is residue unless a named consumer needs it and its removal condition is recorded. `stable`: users depend on the released interface. A breaking change ships with a shim or a deprecation path, a changelog entry and migration notes. A shim stays until its removal condition is met. `private`: the repository has no outside consumers. Change every caller in the same pull request and keep no shim.
+
 Review the complete change against `<base>`, including untracked files. Report all findings in one pass and do not edit files unless asked. Automated review tools read `REVIEW.md` from `<base>`, keep total Markdown links across `REVIEW.md` and `@`-included files at `64` or fewer, and skip symbolic links.
 
 ## 1. Ownership map
@@ -37,3 +39,13 @@ Automated reviewers load `REVIEW.md` from `<base>`, not from the pull request he
 - Upstream workarounds require a `.github/workarounds.toml` entry with a lockfile predicate (`<pypi|cargo|npm>:<pkg>>=<version>`, never a calendar date) or `issue_only = true` with `reason_no_lock` for external CLIs (`claude`, `codex`, `git`), plus the workaround `id` cited in source.
 - Before blocking on placement, state the strongest case that the change is a valid portable projection, host compatibility adapter, or single-PR ownership transfer, and explain why that case fails.
 - Emit `BLOCK` or `NO FINDINGS` (plus optional non-blocking `NOTE` items). Do not enforce finding count quotas or fixed severity slots. Every `BLOCK` must cite the file and violated rule or failing input, and **state a concrete command, test result, or source observation that would prove the finding wrong**.
+
+## 5. Verdict
+
+These rules decide which findings block.
+
+- **Base run**: A finding that code misbehaves shows its check run on `<base>` and on the change, with one line of output from each.
+- **Existing and separate**: Behavior `<base>` already has does not block. Report it as a `NOTE`, unless the change adds a promise the behavior breaks; then the broken promise is the finding.
+- **Unverified**: A gate nobody ran is unverified. Name the command that would run it. It holds the merge until someone runs it, and it does not make the verdict `BLOCK`.
+- **Behavior defects**: A behavior defect blocks when a caller can reach it in a supported environment, or when it breaks a promise in the pull request description, a docstring, help text or the changelog. Otherwise it is a `NOTE`.
+- **Checks and claims**: A weakened check, a rule written in a second place and a behavior claimed as tested with no test that bites block whether or not a caller reaches them.
