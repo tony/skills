@@ -895,7 +895,7 @@
         "references/testing-skills.md": "plugins/repo-skills/references/testing-skills.md",
         "references/verification-gates.md": "plugins/repo-skills/references/verification-gates.md"
       },
-      "bytes": 75173
+      "bytes": 75647
     },
     {
       "name": "research-assess",
@@ -1000,7 +1000,7 @@
         "references/user_stash.py": "plugins/respond/scripts/user_stash.py",
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md"
       },
-      "bytes": 79862
+      "bytes": 80170
     },
     {
       "name": "respond-check",
@@ -1018,7 +1018,7 @@
         "references/report-contract.md": "plugins/respond/references/report-contract.md",
         "references/screening-rubric.md": "plugins/respond/references/screening-rubric.md"
       },
-      "bytes": 59235
+      "bytes": 60239
     },
     {
       "name": "respond-goal",
@@ -1750,7 +1750,7 @@
         "references/review.md": "plugins/weave/references/results/review.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 234261
+      "bytes": 235776
     },
     {
       "name": "weave-serene-bliss",

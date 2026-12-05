@@ -49,8 +49,9 @@ and 4 only gather what later phases need.
 2. No tracked file is modified. The two commits must hold only this
    run's work.
 3. Read the repository's conventions files (`AGENTS.md`, `CLAUDE.md`,
-   `GEMINI.md`, `.github/CONTRIBUTING.md`, any nested `AGENTS.md`) for
-   its commit format, gates, and which file owns which rule.
+   `GEMINI.md`, `REVIEW.md`, `.github/CONTRIBUTING.md`, any nested
+   `AGENTS.md`) for its commit format, gates, and which file owns which
+   rule.
 4. Report the skills-link state; it decides commit 2:
 
    ```console

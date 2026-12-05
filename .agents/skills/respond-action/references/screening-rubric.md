@@ -80,10 +80,15 @@ their own branch and review.
 
 Correct is not the same as correct *for this project*. A finding is
 `misaligned` when the change it asks for contradicts a decision the
-project has already made: a rule in `AGENTS.md` / `CLAUDE.md` or a
-nested equivalent, the purpose the branch states in its pull request or
-commits, a design the surrounding code visibly and deliberately
-encodes, or the convention every sibling module follows.
+project has already made: a rule in `<base>:REVIEW.md` (`git show
+<base>:REVIEW.md`), `AGENTS.md` / `CLAUDE.md` or a nested equivalent,
+the purpose the branch states in its pull request or commits, a design
+the surrounding code visibly and deliberately encodes, or the convention
+every sibling module follows. A single-PR ownership transfer that
+migrates a contract to one owner, updates callers, tests, and
+`REVIEW.md` in the same diff, and names the old and new owners in the
+pull request body is aligned rather than blocked by `<base>:REVIEW.md`'s
+prior owner row.
 
 **A misaligned verdict must cite a written or demonstrated project
 decision.** A preference invented while screening is not a decision;

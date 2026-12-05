@@ -11,6 +11,8 @@ endorsed by Anthropic or OpenAI.
 
 ## Which Policy Applies
 
+- Code and architecture review, layer ownership, and regression proof:
+  [REVIEW.md](REVIEW.md)
 - Commit messages, pull request descriptions, Markdown, docstrings, and
   source comments: [.github/WRITING.md](.github/WRITING.md)
 - Python in plugin scripts, `shared/`, and `scripts/`:

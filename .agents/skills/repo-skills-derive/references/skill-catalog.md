@@ -81,12 +81,18 @@ bump, and the commit forms.
 
 ## Review
 
-Evidence: always, once other skills exist.
+Evidence: repositories lacking a root `REVIEW.md`, or domains whose
+clean-room provenance or protocol replay matrices need dedicated local
+reference tables. Skip cloning a per-repository review skill when root
+`REVIEW.md` already owns layer boundaries, counterexamples, and
+falsifiable `BLOCK` / `NO FINDINGS` rules.
 
-Holds: report and stop without editing, the repository's checks keyed
-to the file that owns each, the rule that each finding names its
-breaking input or its rule, and a fixed report shape with an empty
-result sentence.
+Holds: report and stop without editing, loading `<base>:REVIEW.md` (`git
+show <base>:REVIEW.md`) when present instead of restating its rules,
+weighing adapter and single-PR ownership-transfer counter-cases,
+requiring each blocking finding to name its breaking input or violated
+rule plus a falsifying observation without count or severity quotas, and
+a fixed report shape with an empty result sentence.
 
 ## Commits and pull requests
 

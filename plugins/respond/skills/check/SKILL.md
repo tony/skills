@@ -38,16 +38,17 @@ for the feedback rather than inventing a review.
 
 ## Phase 0: What this project has already decided
 
-The alignment gate needs citations, so gather them before reading a
-single finding: `AGENTS.md` / `CLAUDE.md` and any nested equivalents
-covering the touched directories, `.github/CONTRIBUTING.md`, and the
-branch's own stated purpose (pull request body, commit messages,
-ticket). A project with nothing written down has no decisions to cite;
-never substitute a preference for a citation.
-
-Resolve the provenance base here too, per the rubric's Provenance gate and
+Resolve the provenance `<base>` first, per the rubric's Provenance gate and
 without `--fetch`; the report says provenance may be stale when the remote
 has moved.
+
+The alignment gate needs citations, so gather them before reading a
+single finding: `REVIEW.md` from `<base>` (`git show <base>:REVIEW.md`)
+when present, `AGENTS.md` / `CLAUDE.md` and any nested equivalents
+covering the touched directories, `.github/CONTRIBUTING.md`,
+`.github/WRITING.md`, and the branch's own stated purpose (pull request
+body, commit messages, ticket). A project with nothing written down has
+no decisions to cite; never substitute a preference for a citation.
 
 ## Phase 1: Collect
 
@@ -71,7 +72,16 @@ not contain one.
 - One verdict per finding. "Fix if X" is not a verdict; when the code
   cannot be read, the verdict is `ask`.
 - Decline on evidence only: a cited decision, a code path read, a
-  trigger named. "That isn't long" is a preference, not evidence.
+  trigger named. "That isn't long" is a preference, not evidence. When
+  declining a placement claim because the diff is a boundary adapter or
+  a single-PR ownership transfer (updating callers, tests, and
+  `REVIEW.md` together), name the single owning module and cite the test
+  proving the contract in the drafted reply.
+- Treat a claim naming a misplaced layer owner, duplicated domain rule,
+  silent partial failure, or suppression shortcut (`# type: ignore`,
+  `@ts-ignore`, unverified `TypeGuard` or `cast`) as a design finding
+  even when CI passes; accept a blocker only on a concrete failing input
+  or violated rule, never to fill a count or severity quota.
 - Add no standards, library functions, or rationale you have not
   verified, per `../../references/prose-rules.md`.
 
