@@ -17,6 +17,8 @@ plugin-check = ["pytest>=9.0", "ty==1.4.0"]
 
 [tool.uv.exclude-newer-package]
 ty = false
+# Adopt ruff releases immediately, bypassing the global cooldown.
+ruff = false
 
 [tool.ruff]
 line-length = 100
