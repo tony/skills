@@ -1,7 +1,7 @@
 {
   "name": "slop",
-  "version": "0.1.3",
-  "description": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references; fix through fixup or atomic commits.",
+  "version": "0.2.0",
+  "description": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references, and UI code for LLM design smells; fix by fixup commits, atomic commits, or edits.",
   "author": {
     "name": "Tony Narlock",
     "email": "tony@git-pull.com"
@@ -14,13 +14,15 @@
     "audit",
     "commits",
     "cleanup",
-    "brittle-references"
+    "brittle-references",
+    "ui",
+    "design"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "Slop",
-    "shortDescription": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references; fix through fixup or atomic commits.",
-    "longDescription": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references; fix through fixup or atomic commits.",
+    "shortDescription": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references, and UI code for LLM design smells; fix by fixup commits, atomic commits, or edits.",
+    "longDescription": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references, and UI code for LLM design smells; fix by fixup commits, atomic commits, or edits.",
     "developerName": "Tony Narlock",
     "category": "Development",
     "websiteURL": "https://github.com/tony/skills/tree/main/plugins/slop"
