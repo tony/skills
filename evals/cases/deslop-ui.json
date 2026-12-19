@@ -1,0 +1,13 @@
+{
+  "skill_name": "deslop-ui",
+  "trigger": {
+    "positive": [
+      { "prompt": "this page looks like AI slop: purple gradients, pulsing badges, emoji headings", "top_k": 3 },
+      { "prompt": "the dashboard has fake status badges and eyebrow labels", "top_k": 3 }
+    ],
+    "negative": [
+      { "prompt": "the gaps between these navbar items look uneven", "owner": "spacing-audit" },
+      { "prompt": "trim the bloated comments in this file", "owner": "trim-comments" }
+    ]
+  }
+}

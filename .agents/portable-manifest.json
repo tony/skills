@@ -1371,6 +1371,18 @@
       "bytes": 96852
     },
     {
+      "name": "slop-deslop-ui",
+      "sources": [
+        "plugins/slop/skills/deslop-ui/SKILL.md"
+      ],
+      "bundled": {
+        "references/prose-rules.md": "plugins/slop/references/prose-rules.md",
+        "references/ui-smells.md": "plugins/slop/references/ui-smells.md",
+        "references/verification-gates.md": "plugins/slop/references/verification-gates.md"
+      },
+      "bytes": 26159
+    },
+    {
       "name": "slop-scan",
       "sources": [
         "plugins/slop/skills/scan/SKILL.md"
@@ -1871,6 +1883,8 @@
     "plugins/respond/scripts/collect_feedback.py": 3,
     "plugins/respond/scripts/ghcli.py": 3,
     "plugins/respond/scripts/repo_state.py": 3,
+    "plugins/slop/references/prose-rules.md": 3,
+    "plugins/slop/references/verification-gates.md": 3,
     "plugins/spike/references/prose-rules.md": 3,
     "plugins/spike/references/replay.md": 3,
     "plugins/spike/references/spike-core.md": 3,
@@ -1949,10 +1963,8 @@
     "plugins/situate/references/prior-conversations.md": 2,
     "plugins/situate/references/report-shape.md": 2,
     "plugins/slop/references/detect-pipeline.md": 2,
-    "plugins/slop/references/prose-rules.md": 2,
     "plugins/slop/references/python.md": 2,
     "plugins/slop/references/signatures.yml": 2,
-    "plugins/slop/references/verification-gates.md": 2,
     "plugins/slop/scripts/slop_detect.py": 2,
     "plugins/spike/references/bakeoff-round.md": 2,
     "plugins/tdd/references/gates-and-commits.md": 2,
@@ -2053,6 +2065,7 @@
     "plugins/slop/references/conflict-loop.md": 1,
     "plugins/slop/references/deslop-edge-cases.md": 1,
     "plugins/slop/references/scan-edge-cases.md": 1,
+    "plugins/slop/references/ui-smells.md": 1,
     "plugins/slop/scripts/autosquash.py": 1,
     "plugins/slop/scripts/render_apply.py": 1,
     "plugins/slop/scripts/scan_apply.py": 1,

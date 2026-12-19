@@ -29,7 +29,7 @@ changes, and `respond` to screen review feedback.
 | [pr](plugins/pr/) | Draft, refresh, rewrite, and review PR descriptions, and draft merge commit messages, from the branch diff. |
 | [merge-pr](plugins/merge-pr/) | Merge PRs matching repo history conventions. Includes readiness checks, CI watching, stack detection, and automated rebasing. |
 | [respond](plugins/respond/) | Screen review feedback from humans or bots before changing code. Verifies claims against facts and project decisions. Valid findings become gated, atomic commits; invalid ones get evidence-backed replies. |
-| [slop](plugins/slop/) | Audit a branch's commits or a repo's tracked files for AI slop and brittle references; fix through fixup or atomic commits. |
+| [slop](plugins/slop/) | Audit a branch's commits or a repo's tracked files for AI slop and brittle references, and UI code for LLM design smells; fix by fixup commits, atomic commits, or edits. |
 | [changelog](plugins/changelog/) | Generate and maintain categorized changelog entries from branch commits and PR context. |
 
 ### Releases and dependencies
