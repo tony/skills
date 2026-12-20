@@ -1000,7 +1000,7 @@
         "references/user_stash.py": "plugins/respond/scripts/user_stash.py",
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md"
       },
-      "bytes": 80170
+      "bytes": 83296
     },
     {
       "name": "respond-check",
@@ -1018,7 +1018,7 @@
         "references/report-contract.md": "plugins/respond/references/report-contract.md",
         "references/screening-rubric.md": "plugins/respond/references/screening-rubric.md"
       },
-      "bytes": 60239
+      "bytes": 63365
     },
     {
       "name": "respond-goal",
@@ -1038,7 +1038,7 @@
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md",
         "references/wait_pr.py": "plugins/respond/scripts/wait_pr.py"
       },
-      "bytes": 68251
+      "bytes": 72177
     },
     {
       "name": "ruff-bump",

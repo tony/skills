@@ -139,6 +139,10 @@ status and exits:
 - 4: `gh` failed; stderr says why, and the loop halts.
 - 5: the head never became the pushed SHA, so no check can be trusted; the
   loop halts.
+- 6: the pull request merged or closed; the loop halts.
+- 7: green, but the branch needs a rebase: `merge` is `BEHIND` or `DIRTY`,
+  or `base_overlap` lists files the base branch changed since the branch
+  left it. The loop halts and the report names them.
 
 ```console
 $ python3 ../../scripts/wait_pr.py ci <pr> \
@@ -195,8 +199,8 @@ never weighed in.
 - No pull request exists with `--push`, or no pull request and no
   feedback to screen (Phase 0).
 - A quality gate fails in a way no accepted fix resolves.
-- A push is rejected, the head read back after it differs, or the branch
-  needs a rebase.
+- A push is rejected, the head read back after it differs, the branch
+  needs a rebase, or the pull request merged or closed.
 - Screening returns an `ask` verdict that needs the author's intent.
 - The working tree is dirty from something the loop did not do.
 - The repository is rooted at the home directory, or `gh` fails.

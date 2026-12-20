@@ -13,7 +13,9 @@ one JSON line.
 
 Exit codes of ``ci``: 0 green, 1 a check failed, 2 timed out, 3 no check
 appeared within the grace period, 4 ``gh`` failed (its stderr is printed), 5
-the pull request head never became ``--sha``.
+the pull request head never became ``--sha``, 6 the pull request merged or
+closed, 7 green on a branch that needs a rebase: ``merge`` is ``BEHIND`` or
+``DIRTY``, or ``base_overlap`` lists files the base branch also changed.
 
 Exit codes of ``agents``: 0 every named login weighed in, 2 some logins were
 still missing at the cap (they are printed), 4 ``gh`` failed.
@@ -94,18 +96,16 @@ def _checks(pr: str) -> list[dict[str, str]]:
     return ghcli.pr_checks(pr, "name,bucket,state", _gh)
 
 
-def _head(pr: str) -> str:
-    return _gh("pr", "view", pr, "--json", "headRefOid", "--jq", ".headRefOid").strip()
-
-
 def _wait_ci(args: argparse.Namespace) -> int:
     deadline = time.monotonic() + args.timeout * 60
     grace = time.monotonic() + args.grace * 60
     state = "none"
-    head = ""
     while True:
-        head = _head(args.pr)
-        if head == args.sha:
+        found = ghcli.pull(args.pr, _gh)
+        if found.state != "OPEN":
+            print(json.dumps({"status": found.state.lower()}))
+            return 6
+        if found.head == args.sha:
             state = classify_ci(_checks(args.pr))
             if state in {"green", "failed"}:
                 break
@@ -114,11 +114,18 @@ def _wait_ci(args: argparse.Namespace) -> int:
         if time.monotonic() >= deadline:
             break
         time.sleep(args.interval)
-    if head != args.sha:
-        print(json.dumps({"status": "head-mismatch", "head": head}))
+    if found.head != args.sha:
+        print(json.dumps({"status": "head-mismatch", "head": found.head}))
         return 5
     timed_out = state == "pending" or (state == "none" and time.monotonic() >= deadline)
-    print(json.dumps({"status": "timeout" if timed_out else state}))
+    report: dict[str, str | list[str]] = {"status": "timeout" if timed_out else state}
+    if found.merge in {"BEHIND", "DIRTY"}:
+        report["merge"] = found.merge
+    if state == "green" and (overlap := ghcli.base_overlap(args.pr, found, _gh)):
+        report["base_overlap"] = overlap
+    print(json.dumps(report))
+    if state == "green" and len(report) > 1:
+        return 7
     if state == "failed":
         return 1
     if timed_out:

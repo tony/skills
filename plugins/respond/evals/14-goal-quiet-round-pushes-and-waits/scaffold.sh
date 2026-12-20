@@ -76,6 +76,7 @@ case "$args" in
     emit '{"data":{"repository":{"pullRequest":{"reviewThreads":{"nodes":[],"pageInfo":{"hasNextPage":false,"endCursor":null}}}}}}' ;;
   "api repos/"*"/comments"*|"api repos/"*"/reviews"*|"pr list"*)
     emit '[]' ;;
+  "api repos/"*"/compare/"*|"api repos/"*"/pulls/7/files"*) ;;
   "repo view"*)
     emit '{"owner":{"login":"acme"},"name":"widgets","nameWithOwner":"acme/widgets"}' ;;
   *) echo "unsupported: $args" >&2; exit 1 ;;

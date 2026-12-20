@@ -13,11 +13,18 @@ if TYPE_CHECKING:
     import pytest
 
 
-def _fake(reply: str, only: str = "", head: str = "abc") -> Callable[..., str]:
+def _fake(
+    reply: str, only: str = "", head: str = "abc", pull: str = "OPEN\tCLEAN", moved: str = ""
+) -> Callable[..., str]:
     def gh(*args: str, **_kw: bool) -> str:
-        if "headRefOid" in args:
-            return head + "\n"
-        return reply if only in " ".join(args) else ""
+        text = " ".join(args)
+        if "headRefOid" in text:
+            return f"{head}\t{pull}\tmain\n"
+        if "/compare/" in text:
+            return moved
+        if "/files" in text:
+            return "src/a.py\nsrc/b.py\n"
+        return reply if only in text else ""
 
     return gh
 
@@ -124,10 +131,56 @@ def test_ci_head_mismatch_exits_five(
     assert json.loads(capsys.readouterr().out) == {"status": "head-mismatch", "head": "old"}
 
 
+def test_ci_merged_or_closed_exits_six(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A pull request that merged ends the wait instead of running to the cap."""
+    out = json.dumps([{"bucket": "pending"}])
+    monkeypatch.setattr(wait_pr, "_gh", _fake(out, pull="MERGED\tUNKNOWN"))
+    assert wait_pr.main(["ci", "7", "--sha", "abc", "--timeout", "0", "--interval", "0"]) == 6
+    assert json.loads(capsys.readouterr().out) == {"status": "merged"}
+
+
+def test_ci_green_but_behind_or_overlapping_exits_seven(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """Green checks do not make a branch ready when its base moved onto its files."""
+    out = json.dumps([{"bucket": "pass"}])
+    argv = ["ci", "7", "--sha", "abc", "--timeout", "0", "--interval", "0"]
+    monkeypatch.setattr(wait_pr, "_gh", _fake(out, pull="OPEN\tBEHIND"))
+    assert wait_pr.main(argv) == 7
+    assert json.loads(capsys.readouterr().out) == {"status": "green", "merge": "BEHIND"}
+    monkeypatch.setattr(wait_pr, "_gh", _fake(out, moved="src/b.py\ndocs/x.md\n"))
+    assert wait_pr.main(argv) == 7
+    assert json.loads(capsys.readouterr().out) == {"status": "green", "base_overlap": ["src/b.py"]}
+
+
+def test_ci_falls_back_to_rest_when_graphql_is_rate_limited(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    """A spent GraphQL limit reads the pull request and its checks through REST."""
+
+    def gh(*args: str, **_kw: bool) -> str:
+        text = " ".join(args)
+        if args[0] == "pr":
+            msg = "GraphQL: API rate limit already exceeded for user ID 1."
+            raise wait_pr.GhError(msg)
+        if text.startswith("api repos/{owner}/{repo}/pulls/7 "):
+            return "abc\tOPEN\tCLEAN\tmain\n"
+        if "/commits/abc/check-runs" in text:
+            return json.dumps({"name": "ci", "bucket": "pass"}) + "\n"
+        return ""
+
+    monkeypatch.setattr(wait_pr, "_gh", gh)
+    url = "https://github.com/acme/widgets/pull/7"
+    assert wait_pr.main(["ci", url, "--sha", "abc", "--timeout", "0", "--interval", "0"]) == 0
+    assert json.loads(capsys.readouterr().out) == {"status": "green"}
+
+
 def _run_result(code: int, out: str, err: str, *, head_ok: bool = True) -> Callable[..., object]:
     def run(*a: object, **_k: object) -> subprocess.CompletedProcess[str]:
         if head_ok and "headRefOid" in str(a):
-            return subprocess.CompletedProcess([], 0, "abc\n", "")
+            return subprocess.CompletedProcess([], 0, "abc\tOPEN\tCLEAN\tmain\n", "")
         return subprocess.CompletedProcess([], code, out, err)
 
     return run
@@ -160,7 +213,7 @@ def _checks_fail(rollup: str) -> Callable[..., object]:
     def run(*a: object, **_k: object) -> subprocess.CompletedProcess[str]:
         text = str(a)
         if "headRefOid" in text:
-            return subprocess.CompletedProcess([], 0, "abc\n", "")
+            return subprocess.CompletedProcess([], 0, "abc\tOPEN\tCLEAN\tmain\n", "")
         if "statusCheckRollup" in text:
             return subprocess.CompletedProcess([], 0, rollup, "")
         return subprocess.CompletedProcess([], 1, "", "some other wording")
