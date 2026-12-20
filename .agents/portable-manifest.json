@@ -328,7 +328,7 @@
         "references/rebuild-contract.md": "plugins/git-branch/references/rebuild-contract.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 78619
+      "bytes": 79783
     },
     {
       "name": "git-branch-soft-reset-and-recommit",
@@ -346,7 +346,19 @@
         "references/rebase-toolkit.md": "plugins/git-branch/references/rebase-toolkit.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 71338
+      "bytes": 72502
+    },
+    {
+      "name": "git-branch-takeover",
+      "sources": [
+        "plugins/git-branch/skills/takeover/SKILL.md"
+      ],
+      "bundled": {
+        "references/branch_gate.py": "plugins/git-branch/scripts/branch_gate.py",
+        "references/prose-rules.md": "plugins/git-branch/references/prose-rules.md",
+        "references/python.md": "plugins/git-branch/references/python.md"
+      },
+      "bytes": 33141
     },
     {
       "name": "github-actions-bumping-github-actions",
@@ -1866,6 +1878,9 @@
     "plugins/changelog/references/python.md": 3,
     "plugins/changelog/scripts/release_plan.py": 3,
     "plugins/disk/references/output-contract.md": 3,
+    "plugins/git-branch/references/prose-rules.md": 3,
+    "plugins/git-branch/references/python.md": 3,
+    "plugins/git-branch/scripts/branch_gate.py": 3,
     "plugins/github-actions/references/action-pinning.md": 3,
     "plugins/github-actions/references/commit-and-push.md": 3,
     "plugins/github-actions/references/dependabot-closeout.md": 3,
@@ -1932,11 +1947,8 @@
     "plugins/git-branch/references/authenticated-sources.md": 2,
     "plugins/git-branch/references/branch-safety.md": 2,
     "plugins/git-branch/references/commit-messages.md": 2,
-    "plugins/git-branch/references/prose-rules.md": 2,
-    "plugins/git-branch/references/python.md": 2,
     "plugins/git-branch/references/rebase-toolkit.md": 2,
     "plugins/git-branch/references/split-mechanics.md": 2,
-    "plugins/git-branch/scripts/branch_gate.py": 2,
     "plugins/git-branch/scripts/rebase-todo.sh": 2,
     "plugins/github-actions/references/throwaway-worktree.md": 2,
     "plugins/lean/references/comment-policy.md": 2,

@@ -33,6 +33,10 @@ Subcommands (run from inside the repository):
 ``series BASE TIP [--authors-of REF]``
     Print ``hash author <email> date subject`` for BASE..TIP; with
     ``--authors-of`` also exit 2 when an author or date differs from REF's.
+
+``credit BASE ORIGINAL TIP``
+    Exit 2, naming each email, when BASE..TIP lacks an author or
+    ``Co-authored-by`` email that BASE..ORIGINAL has.
 """
 
 # ruff: noqa: S603, S607, EM101
@@ -477,6 +481,28 @@ def cmd_series(args: argparse.Namespace) -> int:
     return REFUSED if problems else 0
 
 
+def credited(rows: list[Row]) -> set[str]:
+    r"""Return each author's and ``Co-authored-by`` trailer's email, lowercased.
+
+    >>> sorted(credited([("1", "Ada", "A@x", "d", "m\n\nCo-authored-by: Bob <b@x>")]))
+    ['a@x', 'b@x']
+    """
+    emails = {row[2].lower() for row in rows}
+    for row in rows:
+        found = re.findall(r"(?im)^co-authored-by:.*<([^>]+)>\s*$", row[4])
+        emails.update(email.lower() for email in found)
+    return emails
+
+
+def cmd_credit(args: argparse.Namespace) -> int:
+    """Refuse when the new range dropped someone the original range credited."""
+    owed = credited(author_lines(args.base, args.original))
+    lost = sorted(owed - credited(author_lines(args.base, args.tip)))
+    for email in lost:
+        out(f"refuse credit: {email} is no longer an author or co-author")
+    return REFUSED if lost else 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     """Build the argument parser."""
     parser = argparse.ArgumentParser(description="Gates and derivations for the git-branch skills.")
@@ -519,6 +545,11 @@ def build_parser() -> argparse.ArgumentParser:
     ser.add_argument("tip")
     ser.add_argument("--authors-of", metavar="REF")
     ser.set_defaults(func=cmd_series)
+    crd = sub.add_parser("credit")
+    crd.add_argument("base")
+    crd.add_argument("original")
+    crd.add_argument("tip")
+    crd.set_defaults(func=cmd_credit)
     return parser
 
 
