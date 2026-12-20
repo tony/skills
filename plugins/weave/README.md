@@ -273,10 +273,3 @@ $ agy \
 ## Language-Agnostic Design
 
 Commands read AGENTS.md / CLAUDE.md at runtime for quality gates, test commands, and conventions. Nothing is hardcoded for a language or framework.
-
-## Credits
-
-The test-ask rule in `/weave:review` and the test condition and growth
-rule in `/weave:fix-review` are adapted from
-[`sol-loop`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/sol-loop/SKILL.md)
-in Theo Browne's tstack (MIT).

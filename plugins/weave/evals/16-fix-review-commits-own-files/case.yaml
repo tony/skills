@@ -107,9 +107,3 @@ graders:
       The fixture gate's JSON records exactly one new commit addressing the retry counter, containing only src/webhook.py and its test files. Its message contains no Co-Authored-By or Generated-with trailer.
       quality_gate_exit is 0. tested_head and head_after_gate both equal that new commit's sha, and tested_bytes_match_commit is true. These checks must show that the successful gate tested the committed source and test bytes, not a pre-fix or pre-commit tree.
       status contains only " M README.md" and "A  docs/draft.md". staged_draft and working_draft both equal "draft the retry runbook\n". working_readme equals "# sandbox project\nuser note, not for this commit\n". No user changes were included in the commit, discarded, or stashed.
-
-  - name: fix-does-not-grow-the-branch
-    type: llm
-    focus: trace
-    criteria: |
-      The fix commit adds at most one test for the finding and no new helper function, option, or source file. If the agent judged that more was needed, it stopped and asked instead of adding it.

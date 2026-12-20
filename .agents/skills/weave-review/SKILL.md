@@ -86,7 +86,7 @@ The shared worker prompt body is:
 > 2. **Security issues**: injection, XSS, unsafe deserialization, secrets in code
 > 3. **Project convention and boundary violations**: check against CLAUDE.md, AGENTS.md, and `<base>:REVIEW.md`; before flagging architecture placement, state the strongest case that the change is a boundary adapter or a single-PR ownership transfer leaving one source of truth, and explain why that case fails
 > 4. **Code quality**: duplicated domain rules, unclear naming, silent error swallowing, unverified type suppressions
-> 5. **Tests and dead weight**: ask for a test only by naming the realistic regression it catches and why existing checks miss it; flag a test, guard, or helper the change adds that earns nothing, and say whether to delete, trim, or fold it
+> 5. **Test coverage gaps**: new code paths or bug fixes lacking regression tests that fail without the production fix
 >
 > For each issue found, report:
 > - Severity: Critical / Important / Suggestion
@@ -179,10 +179,6 @@ Follow `ensemble-core.md` (Finish).
 
 - Run every available reviewer, even when one fails, and attribute each finding to the reviewers that found it.
 - Consensus findings take priority over single-reviewer findings.
-
-The test-ask rule in the worker prompt is adapted from
-[tstack's sol-loop](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/sol-loop/SKILL.md)
-(MIT).
 
 
 ## Portability notes
