@@ -1,6 +1,6 @@
 {
   "name": "rebase",
-  "description": "Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification.",
+  "description": "Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification. Modernize a stale pull request: keep, rework, or close.",
   "version": "0.3.0",
   "author": {
     "name": "Tony Narlock",

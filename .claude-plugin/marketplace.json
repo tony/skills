@@ -31,7 +31,7 @@
     },
     {
       "name": "rebase",
-      "description": "Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification.",
+      "description": "Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification. Modernize a stale pull request: keep, rework, or close.",
       "version": "0.3.0",
       "author": {
         "name": "Tony Narlock",
@@ -463,7 +463,7 @@
     },
     {
       "name": "git-branch",
-      "description": "Rebuild branch history into atomic commits (byte-identical), or reimplement from scratch using existing tests as the spec. Includes an interactive-rebase toolkit.",
+      "description": "Rebuild branch history into atomic commits (byte-identical), or reimplement from scratch using existing tests as the spec. Take over unfinished work with its authors' credit kept. Includes an interactive-rebase toolkit.",
       "version": "0.2.0",
       "author": {
         "name": "Tony Narlock",
