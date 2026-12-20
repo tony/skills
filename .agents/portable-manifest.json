@@ -838,6 +838,18 @@
       "bytes": 34049
     },
     {
+      "name": "rebase-modernize",
+      "sources": [
+        "plugins/rebase/skills/modernize/SKILL.md"
+      ],
+      "bundled": {
+        "references/prose-rules.md": "plugins/rebase/references/prose-rules.md",
+        "references/python.md": "plugins/rebase/references/python.md",
+        "references/replay.py": "plugins/rebase/scripts/replay.py"
+      },
+      "bytes": 26752
+    },
+    {
       "name": "release-bump",
       "sources": [
         "plugins/release/skills/bump/SKILL.md"
@@ -1945,6 +1957,9 @@
     "plugins/pytest-optimizer/references/safety-gates.md": 2,
     "plugins/pytest-optimizer/references/scoring-rubric.md": 2,
     "plugins/pytest-optimizer/references/version-matrix.md": 2,
+    "plugins/rebase/references/prose-rules.md": 2,
+    "plugins/rebase/references/python.md": 2,
+    "plugins/rebase/scripts/replay.py": 2,
     "plugins/release/references/graduation.md": 2,
     "plugins/release/references/prose-rules.md": 2,
     "plugins/release/references/release-conventions.md": 2,
@@ -2008,9 +2023,6 @@
     "plugins/package-updater/references/throwaway-worktree.md": 1,
     "plugins/pytest-optimizer/templates/commit-message.tmpl": 1,
     "plugins/pytest-optimizer/templates/conftest_cache_snippet.py": 1,
-    "plugins/rebase/references/prose-rules.md": 1,
-    "plugins/rebase/references/python.md": 1,
-    "plugins/rebase/scripts/replay.py": 1,
     "plugins/release/references/cut-recovery.md": 1,
     "plugins/release/scripts/bump_pin.py": 1,
     "plugins/release/scripts/consumer_inventory.py": 1,

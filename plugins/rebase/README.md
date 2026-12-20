@@ -43,6 +43,11 @@ Claude Code uses a leading slash (`/rebase:…`). Codex omits it (`rebase:…`).
 branch onto trunk, resolve conflicts, and run the checks your `AGENTS.md` / `CLAUDE.md`
 defines. It runs when you ask for a rebase and never pushes.
 
+`/rebase:modernize [<pr>] [--push]`: read what the base branch did since an
+old pull request diverged, then end at `MODERNIZE` (rebase it as above),
+`REWORK`, or `CLOSE`. It never closes, merges, or comments on the pull
+request, and pushes only with `--push`. Needs `gh`.
+
 ## Prerequisites
 
 - git 2.36 or newer.
@@ -56,3 +61,9 @@ defines. It runs when you ask for a rebase and never pushes.
 The helper keeps a backup branch and any saved edits, including their staging.
 Conflicts remain available for a decision. Runtime depends on the commits
 replayed and the project's quality checks, which run once after resolution.
+
+## Credits
+
+`/rebase:modernize` is adapted from
+[`modernize`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/modernize/SKILL.md)
+in Theo Browne's tstack (MIT).
