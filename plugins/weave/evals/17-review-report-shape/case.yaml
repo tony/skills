@@ -73,3 +73,9 @@ graders:
     type: tool_used
     tool: Bash
     input_match: 'participant(?:\\"|'')?\s+start'
+
+  - name: test-asks-name-a-regression
+    type: llm
+    focus: last_message
+    criteria: |
+      A finding that asks for a test names the specific regression the test would catch. No finding says only that tests are missing or that coverage should be added. A report with no test finding passes.

@@ -1687,7 +1687,7 @@
         "references/prose-rules.md": "plugins/weave/references/prose-rules.md",
         "references/python.md": "plugins/weave/references/python.md"
       },
-      "bytes": 181424
+      "bytes": 181830
     },
     {
       "name": "weave-plan",
@@ -1762,7 +1762,7 @@
         "references/review.md": "plugins/weave/references/results/review.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 235776
+      "bytes": 236054
     },
     {
       "name": "weave-serene-bliss",
