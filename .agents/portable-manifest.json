@@ -675,7 +675,7 @@
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 18307
+      "bytes": 18735
     },
     {
       "name": "pr-merge-commit",
