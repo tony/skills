@@ -10,7 +10,9 @@ directory), ``has_commits``, ``branch`` (null when detached), ``trunk``,
 ``last_fetch`` (age of FETCH_HEAD, or "unknown"), ``upstream``, ``base``, ``base_source``
 (``upstream`` only when the upstream is a branch other than trunk, else
 ``trunk`` or null), ``failed`` (lookups that did not resolve),
-``ahead``, ``behind``, ``on_trunk``, ``staged``, ``modified``, ``conflicts``
+``ahead``, ``behind``, ``on_trunk``, ``trunk_overlap`` (subjects of trunk
+commits since ``base`` that touch files the branch changed; null when not
+looked up), ``staged``, ``modified``, ``conflicts``
 (unmerged paths, counted once and not in the other two), ``untracked``,
 ``ignored_untracked`` (environment files filtered out) and ``stashes``.
 Failed status or stash queries leave their fields null, not empty or zero.
@@ -184,6 +186,18 @@ def _worktree_status(failed: list[str]) -> dict[str, object]:
     }
 
 
+def _trunk_overlap(base: str, trunk: str) -> list[str] | None:
+    """Return subjects of trunk commits since ``base`` that touch the branch's files."""
+    names = _git("diff", "--name-only", "-z", f"{base}..HEAD", strip=False)
+    if names is None:
+        return None
+    paths = [path for path in names.split("\0") if path]
+    if not paths:
+        return []
+    log = _git("--literal-pathspecs", "log", "--format=%s", f"{base}..{trunk}", "--", *paths)
+    return None if log is None else log.splitlines()
+
+
 def position(trunk_override: str | None = None) -> dict[str, object]:
     """Gather the position from the current directory."""
     root = _git("rev-parse", "--show-toplevel")
@@ -237,6 +251,7 @@ def position(trunk_override: str | None = None) -> dict[str, object]:
     behind, ahead = (int(n) for n in counts.split()) if counts else (None, None)
     out["ahead"], out["behind"] = ahead, behind
     out["on_trunk"] = bool(trunk) and ahead == 0 and base == head
+    out["trunk_overlap"] = _trunk_overlap(base, trunk) if base and trunk else None
 
     out.update(_worktree_status(failed))
     stash = _git("stash", "list")

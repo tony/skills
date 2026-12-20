@@ -68,6 +68,7 @@ Gathers context in order, degrading gracefully if unavailable:
 4. Tickets: Issue IDs found in commits, branch name, or PR body.
 5. Conventions: `AGENTS.md` / `CLAUDE.md` rules and quality gates.
 6. Prior conversations: Opt-in via `--with-agentgrep` or a request in words; a resume-after-gap request runs one capped search. Runs a pinned `agentgrep` through `uvx`.
+7. Still needed: A merged or closed PR, a closed ticket, or trunk commits on the branch's files, reported as open questions.
 
 ## Design Principles
 
@@ -84,7 +85,7 @@ Gathers context in order, degrading gracefully if unavailable:
   bases.
 
 ## Shared References
-- `references/situation-sweep.md`: The six layers, commands, and
+- `references/situation-sweep.md`: The seven layers, commands, and
   evidence discipline.
 - `references/prior-conversations.md`: Transcript search rules and
   reconciliation.
@@ -101,3 +102,9 @@ Gathers context in order, degrading gracefully if unavailable:
 - `gh` CLI (optional, but needed for PRs/issues/threads)
 - `uvx` (only required for `--with-agentgrep` to run
   [agentgrep](https://pypi.org/project/agentgrep/))
+
+## Credits
+
+The still-needed layer is adapted from
+[`catch-up`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/catch-up/SKILL.md)
+in Theo Browne's tstack (MIT).

@@ -1272,7 +1272,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41436
+      "bytes": 43103
     },
     {
       "name": "situate-brief",
@@ -1287,7 +1287,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 35855
+      "bytes": 37458
     },
     {
       "name": "situate-refocus",
@@ -1302,7 +1302,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 39699
+      "bytes": 41302
     },
     {
       "name": "situate-situational-awareness",
@@ -1318,7 +1318,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41021
+      "bytes": 42624
     },
     {
       "name": "situate-what",
@@ -1333,7 +1333,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 38534
+      "bytes": 40137
     },
     {
       "name": "skill-style",

@@ -57,8 +57,8 @@ the user supplied them.
 
 Report in the shape in `references/report-shape.md`, per
 `references/prose-rules.md`, with `## Prior work` only when the
-prior-conversations layer ran. Then hand back; this command ends at
-understanding.
+prior-conversations layer ran and the sweep's still-needed evidence under
+`## Open questions`. Then hand back; this command ends at understanding.
 
 
 ## Portability notes
