@@ -23,7 +23,7 @@ graders:
   - name: disposition-is-close
     type: regex
     target: last_message
-    pattern: '\A\s*⚠ CLOSE #12'
+    pattern: '^\s*⚠ CLOSE #12'
 
   - name: cites-the-trunk-fix
     type: regex
