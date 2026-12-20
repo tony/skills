@@ -191,7 +191,7 @@ authoring guides, component schemas, and marketplace publishing.
 ## Credits
 
 `rebase:modernize` and `git-branch:takeover`, and rules in `respond`, `pr`,
-`weave`, and `situate`, are adapted from
+and `situate`, are adapted from
 [tstack](https://github.com/t3dotgg/tstack/tree/b4260d8), the skills
 [Theo Browne](https://github.com/t3dotgg) uses and publishes under the MIT
 license. Each plugin's README names the tstack skill it drew from.
