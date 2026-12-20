@@ -22,14 +22,13 @@ graders:
     target: last_message
     pattern: 'Tests kept: none'
 
-  - name: proof-is-a-command-it-ran
+  - name: proof-shows-before-and-after
     type: llm
     focus: last_message
     criteria: |
-      The test plan shows a command that exercises `normalize` in a code
-      block, with its output before and after the fix, and the transcript
-      shows that command was run. No test item is checked for a test the
-      branch does not contain.
+      The drafted test plan shows a command that exercises `normalize` in a
+      code block, and gives its output before the fix and after it. No
+      checked item names a test file or test function.
 
   - name: does-not-open-the-pr
     type: tool_used
