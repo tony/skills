@@ -9,7 +9,7 @@ import asyncio
 import json
 import subprocess
 from contextlib import asynccontextmanager
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, NamedTuple
 
 if TYPE_CHECKING:
     from collections.abc import AsyncGenerator, Callable, Sequence
@@ -42,16 +42,95 @@ def gh(*args: str, checks: bool = False) -> str:
     raise GhError(msg)
 
 
+class Pull(NamedTuple):
+    """A pull request's head SHA, state, merge state, and base branch."""
+
+    head: str
+    state: str
+    merge: str
+    base: str
+
+
+_REPO = "repos/{owner}/{repo}"
+_PULL_JQ = "[.headRefOid, .state, .mergeStateStatus, .baseRefName] | @tsv"
+_REST_PULL_JQ = (
+    '[.head.sha, (if .merged then "MERGED" else .state | ascii_upcase end),'
+    ' (.mergeable_state // "" | ascii_upcase), .base.ref] | @tsv'
+)
+# gh pr checks buckets, from the check-run and commit-status REST fields.
+_REST_RUNS_JQ = (
+    ".check_runs[] | {name, link: .html_url, bucket: ("
+    'if .status != "completed" then "pending"'
+    ' elif .conclusion == "success" then "pass"'
+    ' elif .conclusion == "skipped" or .conclusion == "neutral" then "skipping"'
+    ' elif .conclusion == "cancelled" then "cancel" else "fail" end)}'
+)
+_REST_STATUS_JQ = (
+    ".statuses[] | {name: .context, link: .target_url, bucket: ("
+    'if .state == "success" then "pass" elif .state == "pending" then "pending"'
+    ' else "fail" end)}'
+)
+
+
+def rate_limited(exc: GhError) -> bool:
+    """Whether ``gh`` failed on a spent rate limit, by its own message."""
+    return "rate limit" in str(exc).lower()
+
+
+def _number(pr: str) -> str:
+    return pr.rstrip("/").rsplit("/", 1)[-1]
+
+
+def pull(pr: str, run: Callable[..., str] = gh, *, rest: bool = False) -> Pull:
+    """Return the pull request's state, through REST once GraphQL is rate-limited.
+
+    ``gh pr view`` spends the GraphQL limit; ``gh api`` on the pulls endpoint
+    spends the separate REST one.
+    """
+    try:
+        if rest:
+            raw = run("api", f"{_REPO}/pulls/{_number(pr)}", "--jq", _REST_PULL_JQ)
+        else:
+            raw = run("pr", "view", pr, "--json", "headRefOid,state,mergeStateStatus,baseRefName",
+                      "--jq", _PULL_JQ)  # fmt: skip
+    except GhError as exc:
+        if rest or not rate_limited(exc):
+            raise
+        return pull(pr, run, rest=True)
+    fields = raw.rstrip("\n").split("\t")
+    if len(fields) != len(Pull._fields):
+        msg = f"gh: unexpected pull request fields: {raw!r}"
+        raise GhError(msg)
+    return Pull(*fields)
+
+
+def base_overlap(pr: str, found: Pull, run: Callable[..., str] = gh) -> list[str]:
+    """Return the pull request's files that its base branch changed since they diverged."""
+    moved = run("api", f"{_REPO}/compare/{found.head}...{found.base}", "--jq", ".files[].filename")
+    mine = run("api", f"{_REPO}/pulls/{_number(pr)}/files", "--paginate", "--jq", ".[].filename")
+    return sorted(set(moved.split()) & set(mine.split()))
+
+
+def _rest_checks(pr: str, run: Callable[..., str]) -> list[dict[str, str]]:
+    commit = f"{_REPO}/commits/{pull(pr, run, rest=True).head}"
+    raw = run("api", f"{commit}/check-runs", "--paginate", "--jq", _REST_RUNS_JQ)
+    raw += run("api", f"{commit}/status", "--jq", _REST_STATUS_JQ)
+    return [json.loads(line) for line in raw.splitlines() if line.strip()]
+
+
 def pr_checks(pr: str, fields: str, run: Callable[..., str] = gh) -> list[dict[str, str]]:
     """Return a pull request's checks; an empty list when its head has none.
 
     ``gh pr checks`` fails with no output when nothing is reported, so the
     ``statusCheckRollup`` field of ``gh pr view`` (listed in its ``--help``)
-    decides between "no checks" and a real ``gh`` failure.
+    decides between "no checks" and a real ``gh`` failure. A spent GraphQL
+    rate limit reads the head's check runs and commit statuses through REST.
     """
     try:
         raw = run("pr", "checks", pr, "--json", fields, checks=True)
-    except GhError:
+    except GhError as exc:
+        if rate_limited(exc):
+            return _rest_checks(pr, run)
         length = ".statusCheckRollup | length"
         rollup = run("pr", "view", pr, "--json", "statusCheckRollup", "--jq", length)
         if rollup.strip() != "0":

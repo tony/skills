@@ -1,0 +1,12 @@
+{
+  "skill_name": "modernize",
+  "trigger": {
+    "positive": [
+      { "prompt": "modernize this old pull request and tell me whether it should stay open", "top_k": 1 },
+      { "prompt": "this PR is months stale, modernize it before we decide to keep it", "top_k": 3 }
+    ],
+    "negative": [
+      { "prompt": "fetch, rebase onto trunk, fix conflicts, and force push", "owner": "rebase" }
+    ]
+  }
+}

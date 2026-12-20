@@ -51,8 +51,11 @@ cat >bin/gh <<'SH2'
 args="$*"
 root=$(cd "$(dirname "$0")/.." && pwd -P)
 case "$args" in
+  "pr view"*mergeStateStatus*)
+    printf '%s\tOPEN\tCLEAN\tmain\n' "$(git -C "$root" rev-parse HEAD)" ;;
   "pr view"*"--jq"*)
     git -C "$root" rev-parse HEAD ;;
+  "api repos/"*"/compare/"*|"api repos/"*"/pulls/7/files"*) ;;
   "pr view"*)
     echo '{"number":7,"title":"Add cache reads","headRefOid":"'"$(git -C "$root" rev-parse HEAD)"'","state":"OPEN","isDraft":false,"reviewDecision":"","statusCheckRollup":[],"baseRefName":"main","headRefName":"feature/cache-reads","headRepository":{"name":"widgets"},"headRepositoryOwner":{"login":"acme"},"isCrossRepository":false}' ;;
   "pr checks"*)

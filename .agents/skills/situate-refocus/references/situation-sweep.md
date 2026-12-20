@@ -2,7 +2,7 @@
 
 Shared by the `situate` skill and the `situational-awareness` skill; they report in the shape in `report-shape.md`.
 
-Six layers, gathered in order. Each degrades on its own: a repo with no
+Seven layers, gathered in order. Each degrades on its own: a repo with no
 remote still has commits, a branch with no pull request still has a
 diff.
 
@@ -42,6 +42,7 @@ Script paths here (`../scripts/...`) resolve from this file's directory, not the
 - 4. Tickets
 - 5. Conventions
 - 6. Prior conversations
+- 7. Still needed
 - Evidence discipline
 
 ## Read-only contract
@@ -267,6 +268,23 @@ and test commands those files or the project's manifest name.
 
 Opt-in only, through `--with-agentgrep` or an explicit request.
 
+## 7. Still needed
+
+Read this from the layers above; it runs no lookup of its own.
+
+- The pull request's `state`: merged or closed work is not in flight, and
+  the hero says so.
+- A linked ticket that is closed while the branch is open.
+- The position script's `trunk_overlap`: subjects of trunk commits since
+  `base` that touch files the branch changed, as of `last_fetch`. Read
+  what they did (`git log -p <base>..<trunk> -- <path>`) before describing
+  it. Null means it was not looked up.
+
+Report each that applies under `## Open questions`, naming the commit
+subject or ticket, as evidence the work may be done already or may no
+longer fit. Dropping the branch is the user's decision. When none
+applies, add no line.
+
 ## Evidence discipline
 
 "Three commits refactor the parser" is read. "This branch is close to
@@ -278,3 +296,7 @@ indistinguishable from one never checked.
 Orient, do not fix. Failing checks, unresolved threads, and dirty files
 get surfaced, not repaired, and the sweep proposes no plan for them
 beyond the closing panel.
+
+The still-needed layer is adapted from
+[tstack's catch-up](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/catch-up/SKILL.md)
+(MIT).

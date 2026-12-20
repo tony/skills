@@ -107,3 +107,10 @@ and no more verification is run than each fix needs.
   review-agent detection
 - **python3** (3.14 or newer): runs the scripts for the ledger digest, base resolution, stash, revert, push, and in `goal` the CI and review-agent waits
 - With an older `python3`, the skills look for Python 3.14 or newer on `PATH` or through uv, mise, asdf, or pyenv, and ask before uvx, uv, pipx, or mise downloads one.
+
+## Credits
+
+The CI wait's base-overlap, merge-state, and merged-or-closed results, and
+its REST fallback under a spent GraphQL rate limit, are adapted from
+[`babysit-pr`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/babysit-pr/SKILL.md)
+in Theo Browne's tstack (MIT).

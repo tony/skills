@@ -189,6 +189,29 @@ def test_branch_tracking_trunk_reports_trunk_base(
     assert got["ahead"] == 1
 
 
+def test_trunk_commits_on_the_branch_files_are_listed(
+    tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Only trunk commits that touch a file the branch changed are overlap."""
+    repo = _repo_with_origin(tmp_path)
+    _git(repo, "switch", "-q", "-c", "x")
+    (repo / "a.txt").write_text("branch\n")
+    _git(repo, "commit", "-q", "-am", "branch edit")
+    _git(repo, "switch", "-q", "main")
+    (repo / "a.txt").write_text("trunk\n")
+    _git(repo, "commit", "-q", "-am", "trunk rewrites a")
+    (repo / "other.txt").write_text("o\n")
+    _git(repo, "add", ".")
+    _git(repo, "commit", "-q", "-m", "trunk adds other")
+    _git(repo, "push", "-q", "origin", "main")
+    _git(repo, "switch", "-q", "x")
+    monkeypatch.chdir(repo)
+
+    assert _run(capsys)["trunk_overlap"] == ["trunk rewrites a"]
+
+
 def test_stacked_branch_takes_its_parent_as_base(
     tmp_path: pathlib.Path,
     monkeypatch: pytest.MonkeyPatch,

@@ -72,6 +72,7 @@ Use only the sections that fit the change, in proportion to the diff: a one-file
 - Run the project's test, lint, and typecheck commands (named in the project's AGENTS.md or CLAUDE.md) before drafting. Mark `- [x]` only for what you ran this session and it passed; mark `- [ ]` for the rest. Stop a command that runs past about two minutes and mark its item `- [ ]`. Never narrate test setup or how you ran them (missing packages, calling functions directly), in the description or in the reply around it. When a command cannot run, leave its item `- [ ]` and give no reason; the reply's second line is then "Did not run the project's tests."
 - Each item says what is validated, not just the command; name specific tests when they exist.
 - For removal or migration PRs, add "verify zero matches for X" items.
+- When the branch changes behavior and adds or changes no test, open the section with `Tests kept: none` and show the proof in its place: the command that exercises the change, in its own code block, and one line of its output before and after. Show only a proof you ran this session.
 
 `## Setup Required`: pre-merge steps with external URLs (only when applicable).
 
@@ -150,6 +151,10 @@ Leave findings about the code out of the reply; the reply covers the description
 ## Rules
 
 Never force-push, run destructive git commands, or push to `main` or `master`.
+
+The `Tests kept: none` rule is adapted from
+[tstack's file-pr](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/file-pr/SKILL.md)
+(MIT).
 
 
 ## Portability notes

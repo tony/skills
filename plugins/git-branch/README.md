@@ -77,6 +77,14 @@ Retains original branch as a reference.
 5. **Reconciles:** Validates all ledger entries are addressed and reviews the
    old-vs-new diff.
 
+### `/git-branch:takeover` (skill)
+
+Finishes someone else's pull request, branch, or agent handoff on a new
+branch built on the original commits. It reads the handoff as context to
+check, reproduces the original failure, adds fixes as separate commits, and
+runs a credit check that fails when an original author or co-author was
+dropped. It never pushes and never touches the original pull request.
+
 ### Which skill to use
 
 - **`soft-reset-and-recommit`**: History is messy; the code is correct.
@@ -119,3 +127,9 @@ but its history is messy.
   downloads one.
 - **gh**: (Optional) to read PRs, reviews, and linked issues. Degrades to
   git-only if missing.
+
+## Credits
+
+`/git-branch:takeover` is adapted from
+[`takeover`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/takeover/SKILL.md)
+in Theo Browne's tstack (MIT).

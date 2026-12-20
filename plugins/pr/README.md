@@ -119,3 +119,9 @@ existing structure without applying templates.
   downloads one.
 - jq: For `/pr:review-pr` to select files from the PR file list.
 - gh: For PR creation/fetching; run `gh auth login` once.
+
+## Credits
+
+The `Tests kept: none` line in `/pr:pr` is adapted from
+[`file-pr`](https://github.com/t3dotgg/tstack/blob/b4260d8/skills/file-pr/SKILL.md)
+in Theo Browne's tstack (MIT).

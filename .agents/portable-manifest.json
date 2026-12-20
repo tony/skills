@@ -328,7 +328,7 @@
         "references/rebuild-contract.md": "plugins/git-branch/references/rebuild-contract.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 78619
+      "bytes": 79783
     },
     {
       "name": "git-branch-soft-reset-and-recommit",
@@ -346,7 +346,19 @@
         "references/rebase-toolkit.md": "plugins/git-branch/references/rebase-toolkit.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 71338
+      "bytes": 72502
+    },
+    {
+      "name": "git-branch-takeover",
+      "sources": [
+        "plugins/git-branch/skills/takeover/SKILL.md"
+      ],
+      "bundled": {
+        "references/branch_gate.py": "plugins/git-branch/scripts/branch_gate.py",
+        "references/prose-rules.md": "plugins/git-branch/references/prose-rules.md",
+        "references/python.md": "plugins/git-branch/references/python.md"
+      },
+      "bytes": 33141
     },
     {
       "name": "github-actions-bumping-github-actions",
@@ -675,7 +687,7 @@
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 18307
+      "bytes": 18735
     },
     {
       "name": "pr-merge-commit",
@@ -836,6 +848,18 @@
         "references/replay.py": "plugins/rebase/scripts/replay.py"
       },
       "bytes": 34049
+    },
+    {
+      "name": "rebase-modernize",
+      "sources": [
+        "plugins/rebase/skills/modernize/SKILL.md"
+      ],
+      "bundled": {
+        "references/prose-rules.md": "plugins/rebase/references/prose-rules.md",
+        "references/python.md": "plugins/rebase/references/python.md",
+        "references/replay.py": "plugins/rebase/scripts/replay.py"
+      },
+      "bytes": 26752
     },
     {
       "name": "release-bump",
@@ -1000,7 +1024,7 @@
         "references/user_stash.py": "plugins/respond/scripts/user_stash.py",
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md"
       },
-      "bytes": 80170
+      "bytes": 83296
     },
     {
       "name": "respond-check",
@@ -1018,7 +1042,7 @@
         "references/report-contract.md": "plugins/respond/references/report-contract.md",
         "references/screening-rubric.md": "plugins/respond/references/screening-rubric.md"
       },
-      "bytes": 60239
+      "bytes": 63365
     },
     {
       "name": "respond-goal",
@@ -1038,7 +1062,7 @@
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md",
         "references/wait_pr.py": "plugins/respond/scripts/wait_pr.py"
       },
-      "bytes": 68251
+      "bytes": 72177
     },
     {
       "name": "ruff-bump",
@@ -1272,7 +1296,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41436
+      "bytes": 43103
     },
     {
       "name": "situate-brief",
@@ -1287,7 +1311,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 35855
+      "bytes": 37458
     },
     {
       "name": "situate-refocus",
@@ -1302,7 +1326,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 39699
+      "bytes": 41302
     },
     {
       "name": "situate-situational-awareness",
@@ -1318,7 +1342,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41021
+      "bytes": 42624
     },
     {
       "name": "situate-what",
@@ -1333,7 +1357,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 38534
+      "bytes": 40137
     },
     {
       "name": "skill-style",
@@ -1854,6 +1878,9 @@
     "plugins/changelog/references/python.md": 3,
     "plugins/changelog/scripts/release_plan.py": 3,
     "plugins/disk/references/output-contract.md": 3,
+    "plugins/git-branch/references/prose-rules.md": 3,
+    "plugins/git-branch/references/python.md": 3,
+    "plugins/git-branch/scripts/branch_gate.py": 3,
     "plugins/github-actions/references/action-pinning.md": 3,
     "plugins/github-actions/references/commit-and-push.md": 3,
     "plugins/github-actions/references/dependabot-closeout.md": 3,
@@ -1920,11 +1947,8 @@
     "plugins/git-branch/references/authenticated-sources.md": 2,
     "plugins/git-branch/references/branch-safety.md": 2,
     "plugins/git-branch/references/commit-messages.md": 2,
-    "plugins/git-branch/references/prose-rules.md": 2,
-    "plugins/git-branch/references/python.md": 2,
     "plugins/git-branch/references/rebase-toolkit.md": 2,
     "plugins/git-branch/references/split-mechanics.md": 2,
-    "plugins/git-branch/scripts/branch_gate.py": 2,
     "plugins/git-branch/scripts/rebase-todo.sh": 2,
     "plugins/github-actions/references/throwaway-worktree.md": 2,
     "plugins/lean/references/comment-policy.md": 2,
@@ -1945,6 +1969,9 @@
     "plugins/pytest-optimizer/references/safety-gates.md": 2,
     "plugins/pytest-optimizer/references/scoring-rubric.md": 2,
     "plugins/pytest-optimizer/references/version-matrix.md": 2,
+    "plugins/rebase/references/prose-rules.md": 2,
+    "plugins/rebase/references/python.md": 2,
+    "plugins/rebase/scripts/replay.py": 2,
     "plugins/release/references/graduation.md": 2,
     "plugins/release/references/prose-rules.md": 2,
     "plugins/release/references/release-conventions.md": 2,
@@ -2008,9 +2035,6 @@
     "plugins/package-updater/references/throwaway-worktree.md": 1,
     "plugins/pytest-optimizer/templates/commit-message.tmpl": 1,
     "plugins/pytest-optimizer/templates/conftest_cache_snippet.py": 1,
-    "plugins/rebase/references/prose-rules.md": 1,
-    "plugins/rebase/references/python.md": 1,
-    "plugins/rebase/scripts/replay.py": 1,
     "plugins/release/references/cut-recovery.md": 1,
     "plugins/release/scripts/bump_pin.py": 1,
     "plugins/release/scripts/consumer_inventory.py": 1,

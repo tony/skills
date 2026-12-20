@@ -24,8 +24,8 @@ changes, and `respond` to screen review feedback.
 | Plugin | Description |
 |--------|-------------|
 | [commit](plugins/commit/) | Create git commits following project conventions with format enforcement and safety checks. |
-| [rebase](plugins/rebase/) | Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification. |
-| [git-branch](plugins/git-branch/) | Rebuild branch history into atomic commits (byte-identical), or reimplement from scratch using existing tests as the spec. Includes an interactive-rebase toolkit. |
+| [rebase](plugins/rebase/) | Rebase onto remote trunk with a file-overlap reading before the replay, conflict resolution, and quality gate verification. Modernize a stale pull request: keep, rework, or close. |
+| [git-branch](plugins/git-branch/) | Rebuild branch history into atomic commits (byte-identical), or reimplement from scratch using existing tests as the spec. Take over unfinished work with its authors' credit kept. Includes an interactive-rebase toolkit. |
 | [pr](plugins/pr/) | Draft, refresh, rewrite, and review PR descriptions, and draft merge commit messages, from the branch diff. |
 | [merge-pr](plugins/merge-pr/) | Merge PRs matching repo history conventions. Includes readiness checks, CI watching, stack detection, and automated rebasing. |
 | [respond](plugins/respond/) | Screen review feedback from humans or bots before changing code. Verifies claims against facts and project decisions. Valid findings become gated, atomic commits; invalid ones get evidence-backed replies. |
@@ -187,6 +187,14 @@ of a file in `shared/`); edit the sources and regenerate, never the outputs.
 
 See the [official Claude Code plugin docs](https://code.claude.com/docs/en/plugins) for
 authoring guides, component schemas, and marketplace publishing.
+
+## Credits
+
+`rebase:modernize` and `git-branch:takeover`, and rules in `respond`, `pr`,
+and `situate`, are adapted from
+[tstack](https://github.com/t3dotgg/tstack/tree/b4260d8), the skills
+[Theo Browne](https://github.com/t3dotgg) uses and publishes under the MIT
+license. Each plugin's README names the tstack skill it drew from.
 
 ## License
 

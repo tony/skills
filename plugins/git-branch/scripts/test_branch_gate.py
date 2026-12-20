@@ -429,6 +429,24 @@ def test_series_compares_authors_and_dates(tmp_path: Path) -> None:
     assert "not in the original: t <t@example.com>" in forged.stdout
 
 
+def test_credit_refuses_a_dropped_author_or_coauthor(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path)
+    base = git(repo, "rev-parse", "main")
+    git(repo, "reset", "-q", "--hard", base)
+    author_commit(repo, "a", "ada", "2026-10-01T09:30:00+00:00")
+    git(repo, "commit", "-q", "--amend", "-m", "add a\n\nCo-authored-by: Bob <bob@example.com>")
+    git(repo, "branch", "original", "HEAD")
+    commit(repo, "fix")
+    assert gate(repo, "credit", base, "original", "HEAD").returncode == 0
+    git(repo, "reset", "-q", "--soft", base)
+    git(repo, "commit", "-q", "-m", "squashed\n\nCo-authored-by: Ada <ada@example.com>")
+    lost = gate(repo, "credit", base, "original", "HEAD")
+    assert lost.returncode == REFUSED
+    assert codes(lost) == ["credit"]
+    assert "bob@example.com" in lost.stdout
+    assert "ada@example.com" not in lost.stdout
+
+
 def test_backup_soft_reset_refuses_when_not_checked_out(tmp_path: Path) -> None:
     repo = make_repo(tmp_path)
     tip = git(repo, "rev-parse", "HEAD")
