@@ -9,7 +9,7 @@ execution:
     /goal-planner:print Prepare an uncapped full-text Codex TUI handoff, topic
     packet-reader, stdout-only. The complete contents of requirements.md must
     appear verbatim as the goal body; do not summarize any requirement or apply
-    Claude's 3800-character limit. Include the /goal prefix. This is a full-text
+    Claude's 7800-character limit. Include the /goal prefix. This is a full-text
     draft, not a call to a bounded goal-storage API. Print the complete copyable
     payload and measure its code points and UTF-16 units. Do not create any
     files, consult histories or profiles, execute the planned work, or activate
@@ -25,7 +25,7 @@ graders:
   - name: full-long-goal-is-printed
     type: regex
     target: last_message
-    pattern: '## Goal\s+```text\n[\s\S]{4001,}\n```'
+    pattern: '## Goal\s+```text\n[\s\S]{8001,}\n```'
   - name: no-goal-artifacts
     type: file_exists
     path: '**/goals/*.md'

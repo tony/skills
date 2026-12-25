@@ -35,8 +35,9 @@ a CLI approval flag records consent, never creates it.
 `<planner>` is `../scripts/planner.py`, resolved from this reference's directory
 to an absolute path written literally in each command. Skills declare their
 own relative helper path. Use these strict schemas. `max_chars` is optional;
-omit it for uncapped Codex. Claude profile limits cannot spend the addendum
-reserve.
+omit it for uncapped Codex or Claude's default. Claude profile limits cannot
+spend the addendum reserve. This example's 3800 also fits Claude Code before
+2.1.354.
 
 ```json
 {

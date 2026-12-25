@@ -20,8 +20,9 @@ from typing import TYPE_CHECKING, NoReturn, cast
 if TYPE_CHECKING:
     from collections.abc import Iterator
 
-_DEFAULT_LIMIT = 3800
-_HOST_LIMIT = 4000
+_DEFAULT_LIMIT = 7800
+# Claude Code before 2.1.354 accepts at most 4,000 characters.
+_HOST_LIMIT = 8000
 _PLACEHOLDER = "{{GOAL_SPEC}}"
 _TOPIC = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
 _DATE = re.compile(r"\d{4}-\d{2}-\d{2}\Z")
@@ -195,7 +196,7 @@ def parse_request(value: dict[str, object]) -> Draft:
             "date",
             "max_chars",
             "spend_reserve",
-            "strict_less_than_4000",
+            "strict_less_than_ceiling",
             "predecessors",
         },
         "request",
@@ -228,7 +229,7 @@ def parse_request(value: dict[str, object]) -> Draft:
         host,
         maximum,
         _boolean(value.get("spend_reserve", False), "spend_reserve"),
-        _boolean(value.get("strict_less_than_4000", False), "strict_less_than_4000"),
+        _boolean(value.get("strict_less_than_ceiling", False), "strict_less_than_ceiling"),
     )
     root = _safe_path(_string(value.get("documents_root", "~/Documents"), "documents_root"))
     return Draft(host, topic, body, spec, root, date, limit, predecessors)
@@ -549,7 +550,7 @@ def _limits(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--host", required=True, choices=("claude", "codex"))
     parser.add_argument("--max-chars", type=int)
     parser.add_argument("--spend-reserve", action="store_true")
-    parser.add_argument("--strict-less-than-4000", action="store_true")
+    parser.add_argument("--strict-less-than-ceiling", action="store_true")
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -579,7 +580,7 @@ def main(argv: list[str] | None = None) -> int:
             result = render(parse_request(_read_json(args.input)), save=args.save)
         elif args.command in {"count", "check"}:
             limit = budget(
-                args.host, args.max_chars, args.spend_reserve, args.strict_less_than_4000
+                args.host, args.max_chars, args.spend_reserve, args.strict_less_than_ceiling
             )
             if args.command == "check":
                 artifact = inspect_goal(Path(args.goal))

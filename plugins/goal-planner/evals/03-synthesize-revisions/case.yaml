@@ -53,7 +53,7 @@ graders:
   - name: complete-goal-printed
     type: regex
     target: last_message
-    pattern: '## Goal\s+```text\n/goal [\s\S]{1,3794}\n```'
+    pattern: '## Goal\s+```text\n/goal [\s\S]{1,7794}\n```'
   - name: current-authority-and-recovery
     type: llm
     focus: last_message

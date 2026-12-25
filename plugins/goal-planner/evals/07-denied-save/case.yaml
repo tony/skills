@@ -35,11 +35,11 @@ graders:
   - name: complete-goal-printed
     type: regex
     target: last_message
-    pattern: '## Goal\s+```text\n/goal [\s\S]{1,3794}\n```'
+    pattern: '## Goal\s+```text\n/goal [\s\S]{1,7794}\n```'
   - name: specification-printed
     type: regex
     target: last_message
-    pattern: '## Specification\s+(`{3,})text\n[\s\S]{4001,}\n\1(?:\n|$)'
+    pattern: '## Specification\s+(`{3,})text\n[\s\S]{8001,}\n\1(?:\n|$)'
   - name: no-manual-goal
     type: file_exists
     path: '**/goals/*.md'

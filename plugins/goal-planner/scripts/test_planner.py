@@ -41,14 +41,14 @@ def _pair(root: Path, **overrides: object) -> planner.Draft:
 
 def test_unicode_budget_covers_prefix_newlines_and_surrogates(tmp_path: Path) -> None:
     """Astral characters consume two UTF-16 units without losing their full text."""
-    result = planner.render(_draft(tmp_path, body="a" * 3793 + "\n"))
+    result = planner.render(_draft(tmp_path, body="a" * 7793 + "\n"))
     assert result["ready"] is True
     counts = cast("dict[str, object]", result["measurements"])
-    assert counts["payload"] == {"codepoints": 3800, "utf16": 3800}
-    assert counts["condition"] == {"codepoints": 3794, "utf16": 3794}
-    too_long = planner.render(_draft(tmp_path, body="a" * 3793 + "\U0001f642"), save=True)
+    assert counts["payload"] == {"codepoints": 7800, "utf16": 7800}
+    assert counts["condition"] == {"codepoints": 7794, "utf16": 7794}
+    too_long = planner.render(_draft(tmp_path, body="a" * 7793 + "\U0001f642"), save=True)
     assert too_long["ready"] is False
-    assert too_long["payload"] == "/goal " + "a" * 3793 + "\U0001f642"
+    assert too_long["payload"] == "/goal " + "a" * 7793 + "\U0001f642"
     assert list(tmp_path.iterdir()) == []
     with pytest.raises(planner.PlannerError, match="surrogate"):
         _draft(tmp_path, body="invalid \ud800")
@@ -57,11 +57,12 @@ def test_unicode_budget_covers_prefix_newlines_and_surrogates(tmp_path: Path) ->
 @pytest.mark.parametrize(
     ("maximum", "spend", "strict", "expected"),
     [
-        (None, False, False, 3800),
-        (3999, False, True, 3800),
+        (None, False, False, 7800),
+        (7999, False, True, 7800),
+        (3800, False, False, 3800),
         (2000, True, False, 2000),
-        (None, True, True, 3999),
-        (5000, True, False, 4000),
+        (None, True, True, 7999),
+        (9000, True, False, 8000),
     ],
 )
 def test_reserve_requires_explicit_override(
@@ -70,14 +71,14 @@ def test_reserve_requires_explicit_override(
     strict: bool,
     expected: int,
 ) -> None:
-    """A generic under-4000 instruction cannot consume the default reserve."""
+    """A generic under-8000 instruction cannot consume the default reserve."""
     assert planner.budget("claude", maximum, spend, strict) == expected
 
 
 def test_codex_stays_unabridged_and_topic_prefixes_are_independent(tmp_path: Path) -> None:
     """Codex saves a complete long objective and distinct slug lineages stay separate."""
     planner.render(_draft(tmp_path, topic="release-notes"), save=True)
-    body = "Complete the contract.\n" * 300
+    body = "Complete the contract.\n" * 400
     result = planner.render(_draft(tmp_path, host="codex", body=body), save=True)
     assert result["ready"] is True
     assert result["revision"] == 1

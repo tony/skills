@@ -417,7 +417,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59210
+      "bytes": 59530
     },
     {
       "name": "goal-planner-print",
@@ -435,7 +435,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59645
+      "bytes": 59965
     },
     {
       "name": "goal-planner-profile",
@@ -453,7 +453,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 58865
+      "bytes": 59185
     },
     {
       "name": "goal-planner-synthesize",
@@ -471,7 +471,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59807
+      "bytes": 60127
     },
     {
       "name": "lean-tighten",
