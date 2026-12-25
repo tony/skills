@@ -122,11 +122,11 @@ class GoalEvalChecksTest(unittest.TestCase):
 
     def test_counts_and_complete_printing(self) -> None:
         """Check both counting conventions, exact newline handling, and complete output."""
-        for payload in ("/goal x", "/goal x\n", "/goal " + "x" * 3794):
-            self.assertEqual(goal_payload(_reply(payload), 3800), payload)
-        for payload in ("/goal " + "x" * 3795, "/goal " + "🛰" * 1898):
+        for payload in ("/goal x", "/goal x\n", "/goal " + "x" * 7794):
+            self.assertEqual(goal_payload(_reply(payload), 7800), payload)
+        for payload in ("/goal " + "x" * 7795, "/goal " + "🛰" * 3898):
             with self.subTest(length=len(payload)), self.assertRaises(EvalError):
-                goal_payload(_reply(payload), 3800)
+                goal_payload(_reply(payload), 7800)
         reply = _reply("/goal 🛰️")
         for invalid in (
             "Saved; see the file.",
@@ -343,7 +343,7 @@ class GoalEvalChecksTest(unittest.TestCase):
         case = "06-codex-long"
         self._seed(case)
         payload = "/goal " + source_body()
-        self.assertGreater(len(payload), 4000)
+        self.assertGreater(len(payload), 8000)
         check_case(case, self.root, _reply(payload), [])
         with self.assertRaises(EvalError):
             check_case(case, self.root, _reply(payload[:-100]), [])

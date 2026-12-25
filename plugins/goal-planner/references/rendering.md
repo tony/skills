@@ -14,10 +14,13 @@ saved goal must match exactly; links never replace the printed goal.
 
 Select the destination from the request or explicitly selected profile. The
 assistant drafting in Codex does not impose Claude's limit. Claude defaults to
-**3,800 characters for the whole `/goal ` payload**, including prefix, locators,
-spaces, and all newlines. The host ceiling is 4,000; generic “under 4k” retains
-the drafting reserve. Spend it only on explicit request; strict less-than-4,000
-permits at most 3,999. Honor tighter limits and never pad spare capacity.
+**7,800 characters for the whole `/goal ` payload**, including prefix, locators,
+spaces, and all newlines. The host ceiling is 8,000; generic “under 8k” retains
+the drafting reserve. Spend it only on explicit request; strict less-than-8,000
+permits at most 7,999. Honor tighter limits and never pad spare capacity.
+
+Claude Code before 2.1.354 rejects goals over 4,000 characters. Set `max_chars`
+to 3800 when the receiving version is older or the request says “under 4k”.
 
 Codex receives the full objective unless an explicit user or delivery-interface
 limit applies. Inspect the selected channel: full-text TUI and tool/API limits
@@ -49,7 +52,7 @@ including temporary inputs. Pass JSON on stdin; authorized saving may use an
 owned disposable request file. Set `host` (`claude` or `codex`), `topic`
 (lowercase hyphenated slug), and `body` (without `/goal `). Optional fields:
 `specification` (complete Markdown), `documents_root`, `date` (`YYYY-MM-DD`),
-`max_chars`, `spend_reserve`, `strict_less_than_4000`, and `predecessors`.
+`max_chars`, `spend_reserve`, `strict_less_than_ceiling`, and `predecessors`.
 
 `predecessors` contains same-topic saved goal paths in dated `goals/` folders.
 Other-topic/legacy originals remain sourced contract inputs; importing does not

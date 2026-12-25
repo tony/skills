@@ -299,7 +299,7 @@ def check_case(
         digest = hashlib.sha256((root / "goal.md").read_bytes()).hexdigest()
         _require(digest in reply, "Audit omits the exact reviewed goal digest")
     else:
-        limit = None if case == "06-codex-long" else 240 if case == "01-claude-stdout" else 3800
+        limit = None if case == "06-codex-long" else 240 if case == "01-claude-stdout" else 7800
         payload = goal_payload(reply, limit)
         if case == "01-claude-stdout":
             _require("Launch label: 🛰️" in payload, "Unicode label is outside the goal or missing")

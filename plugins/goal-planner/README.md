@@ -62,10 +62,12 @@ instructions grant no present authority.
 
 ## Output and revisions
 
-Claude defaults to **3,800 characters for the whole `/goal ` payload**, in both
-Unicode code points and UTF-16 units, leaving room for addenda. Codex receives
-the full objective unless an explicit user or delivery-interface limit applies.
-The drafting assistant's host does not impose Claude limits on Codex output.
+Claude defaults to **7,800 characters for the whole `/goal ` payload**, in both
+Unicode code points and UTF-16 units, leaving room for addenda under
+the 8,000 ceiling. Claude Code before 2.1.354 stops at 4,000; ask for a 3,800
+limit when handing off to an older version. Codex receives the full objective
+unless an explicit user or delivery-interface limit applies. The drafting
+assistant's host does not impose Claude limits on Codex output.
 
 Printing and synthesis always display the complete payload, including after
 saving or failure, followed by compact host, count, and save status. Material

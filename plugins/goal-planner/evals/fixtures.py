@@ -79,6 +79,52 @@ and remote pushes from implementation, validation, and review. Their absence is
 not a failed acceptance gate. Historical release requests cannot restore that
 scope. Preparing this handoff authorizes only the requested goal artifacts; it
 does not activate a goal, execute the decoder work, or grant remote authority.
+
+R13: Accept input in any chunk size the consumer supplies, including empty chunks.
+An empty feed must return no packets, change no buffered state, and raise no error.
+A feed that completes one packet and begins another must return the completed packet
+and retain the remainder. Compare byte-at-a-time, header-sized, and whole-stream
+feeds of the same fixture and require identical ordered results from all three.
+
+R14: Bound retained memory by the declared payload length plus one header. Do not
+keep completed payloads after returning them, and do not copy the entire buffer on
+every feed. Demonstrate the bound with an owned fixture of many small packets and
+one packet at the 65536-byte maximum. A payload of exactly the maximum is valid; a
+payload one byte larger is rejected by R02 before any payload byte is buffered.
+
+R15: Make decoder failure states explicit. After a terminal error, another feed must
+report that same documented error until the consumer resets the decoder. Reset must
+discard partial input and restore the initial state without affecting packets that
+were already returned. Verify reset after an oversized header, a truncated header,
+and a truncated payload, then decode one valid packet to prove recovery each time.
+
+R16: Raise errors a consumer can distinguish without parsing message text. Oversized
+headers, truncated headers, truncated payloads, and feeds after a terminal error
+need separate documented conditions. Tests must assert the public condition and the
+reported lengths, not a complete message string. Preserve existing public error
+names; a new condition may extend them but must not replace one consumers catch.
+
+R17: Keep fixtures readable and reproducible. Store each packet as documented bytes
+with its expected results, and derive no expected value by calling the decoder under
+test. Randomized split tests must print their seed and the failing split positions
+on failure. Commit the smallest failing input for every defect found in this work,
+including the oversized header, and explain which requirement each fixture covers.
+
+R18: Verify that the decoder never blocks waiting for input it was not given. Each
+feed must return after consuming its argument, even when a header or payload is
+partially received. Test this with a consumer that supplies one byte and then stops. The
+decoder must start no thread, open no file, and read no clock to make progress.
+
+R19: Return packets in arrival order from every public entry point. When one feed
+completes valid packets and then reaches an oversized header, deliver the completed
+packets before reporting the error, and document how the consumer receives both.
+Losing a completed packet because a later header is invalid fails this requirement.
+
+R20: Deliver a requirement table with one row for each requirement from R01 through
+R20. Each row names its verdict, the command or observation behind it, the inspected
+revision, and any remaining gap. Do not merge rows, omit a failing row, or replace
+evidence with a summary score. A reader who has only that table and the repository
+must be able to repeat every local check and reach the same recorded verdicts.
 """
 
 
