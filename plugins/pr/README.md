@@ -113,7 +113,7 @@ existing structure without applying templates.
 ## Prerequisites
 
 - git: For diff/log.
-- python3 (3.14 or newer): For the backup script `/pr:refresh` and `/pr:rewrite` run.
+- python3 (3.14 or newer): For the backup script `/pr:refresh` and `/pr:rewrite` run, and the pre-create PR body linter (`scripts/pr_body_lint.py`).
 - With an older `python3`, the skills look for Python 3.14 or newer on `PATH`
   or through uv, mise, asdf, or pyenv, and ask before uvx, uv, pipx, or mise
   downloads one.

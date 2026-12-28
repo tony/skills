@@ -1,4 +1,6 @@
 closest_model.py: [model-cli, weave]
+pr_body_lint.py: [pr]
+pr-body.md: [pr]
 release_plan.py: [changelog, release]
 prose-rules.md: [action, agent-messaging, business, changelog, commit, disk, double-check, gh, git-branch, github-actions, goal-planner, lean, merge-pr, model-cli, package-updater, pr, pytest-optimizer, rebase, release, repo-skills, research, respond, ruff, scholar, self-improvement, situate, skill-style, slop, spike, tailwind, tdd, terraform, ticket, voice, weave]
 cooldown-exemption.md: [package-updater, ruff]

@@ -38,7 +38,7 @@ multi-module change.
 
 ### 3. Draft the description
 
-Write it per `references/prose-rules.md`.
+Write it per `references/prose-rules.md` and `references/pr-body.md`.
 
 #### Title
 
@@ -129,10 +129,21 @@ Push the branch and create the PR?
   $ mktemp -d "${TMPDIR:-/tmp}/pr-draft.XXXXXX"
   ```
 
-  Write the title to `title.txt` and the body to `body.md` in that directory with the file-writing tool, then create the PR. `<base>` is the step 1 base without its remote prefix and `<dir>` is the printed path, written literally:
+  Write the title to `title.txt` and the body to `body.md` in that directory with the file-writing tool. Resolve `references/pr_body_lint.py` from this skill's directory to an absolute path (when `python3` is missing or older than 3.14, follow `references/python.md`) and lint the staged files before creating the PR; fix every hit first:
 
   ```console
-  $ gh pr create --base <base> --title "$(cat <dir>/title.txt)" --body-file <dir>/body.md
+  $ python3 /absolute/path/to/scripts/pr_body_lint.py \
+      --title-file <dir>/title.txt \
+      <dir>/body.md
+  ```
+
+  Then create the PR. `<base>` is the step 1 base without its remote prefix and `<dir>` is the printed path, written literally:
+
+  ```console
+  $ gh pr create \
+      --base <base> \
+      --title "$(cat <dir>/title.txt)" \
+      --body-file <dir>/body.md
   ```
 
 - Return the PR URL when done, and leave the scratch path out of the reply.

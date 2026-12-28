@@ -9,8 +9,8 @@ disable-model-invocation: true
 # Review PR Description
 
 Evaluate an existing PR description against the section patterns
-`/pr:pr` writes and suggest concrete improvements. Write the report per
-`../../references/prose-rules.md`.
+`/pr:pr` writes and `../../references/pr-body.md`, and suggest concrete
+improvements. Write the report per `../../references/prose-rules.md`.
 
 Target PR: $ARGUMENTS
 

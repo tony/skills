@@ -672,10 +672,13 @@
       ],
       "bundled": {
         "references/branch-context.md": "plugins/pr/references/branch-context.md",
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
+        "references/python.md": "plugins/pr/references/python.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 19640
+      "bytes": 34047
     },
     {
       "name": "pr-merge-commit",
@@ -708,9 +711,11 @@
         "plugins/pr/skills/review-pr/SKILL.md"
       ],
       "bundled": {
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md"
       },
-      "bytes": 13092
+      "bytes": 25169
     },
     {
       "name": "pr-rewrite",
@@ -719,13 +724,15 @@
       ],
       "bundled": {
         "references/branch-context.md": "plugins/pr/references/branch-context.md",
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
         "references/pr_backup.py": "plugins/pr/scripts/pr_backup.py",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
         "references/python.md": "plugins/pr/references/python.md",
         "references/resolve-and-backup.md": "plugins/pr/references/resolve-and-backup.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 27606
+      "bytes": 39750
     },
     {
       "name": "pytest-optimizer",
@@ -1874,6 +1881,9 @@
     "plugins/package-updater/references/ecosystems.md": 3,
     "plugins/package-updater/references/holds.md": 3,
     "plugins/package-updater/references/upstream-links.md": 3,
+    "plugins/pr/references/pr-body.md": 3,
+    "plugins/pr/references/python.md": 3,
+    "plugins/pr/scripts/pr_body_lint.py": 3,
     "plugins/pytest-optimizer/references/heuristic-catalog.md": 3,
     "plugins/release/references/python.md": 3,
     "plugins/respond/references/feedback-sources.md": 3,
@@ -1936,7 +1946,6 @@
     "plugins/merge-pr/references/python.md": 2,
     "plugins/merge-pr/scripts/merge_pr.py": 2,
     "plugins/package-updater/references/follow-ups.md": 2,
-    "plugins/pr/references/python.md": 2,
     "plugins/pr/references/resolve-and-backup.md": 2,
     "plugins/pr/references/template-resolution.md": 2,
     "plugins/pr/scripts/pr_backup.py": 2,
@@ -2180,6 +2189,7 @@
     ],
     "docs/pull_request_template.md": [
       "pr",
+      "pr-review-pr",
       "pr-rewrite"
     ]
   },

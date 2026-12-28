@@ -14,8 +14,8 @@ metadata:
 # Review PR Description
 
 Evaluate an existing PR description against the section patterns
-the `pr` skill writes and suggest concrete improvements. Write the report per
-`references/prose-rules.md`.
+the `pr` skill writes and `references/pr-body.md`, and suggest concrete
+improvements. Write the report per `references/prose-rules.md`.
 
 Target PR: $ARGUMENTS
 

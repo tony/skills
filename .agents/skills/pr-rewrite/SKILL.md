@@ -62,7 +62,7 @@ Follow `references/template-resolution.md`.
 Follow the drafting rules in the `pr` skill, section *Draft the
 description*, including one clause per Summary bullet: its title, section, table, and proportionality patterns,
 its plain-bullet rule, and its *What NOT to include* list. Write it per
-`references/prose-rules.md`. Then:
+`references/prose-rules.md` and `references/pr-body.md`. Then:
 
 - Weave each carry-forward item from step 2 into its place in the new
   structure.
@@ -95,7 +95,7 @@ Apply with gh pr edit?
 
 - Give a one-line reason per drop, so the user can veto.
 - Ask whether to apply. Without an interactive question tool, show the proposal, list the options, and stop; edit nothing, and do not mention the missing tool. A request that explicitly approves the edit ("apply it") is that approval for `gh pr edit` only, never a commit or push.
-- On approval, apply per "Apply the edit" in `references/resolve-and-backup.md`: `check`, stage the files in a scratch directory, then one `gh pr edit` with `--title` from the title file and `--body-file`, then the `verify` readback.
+- On approval, apply per "Apply the edit" in `references/resolve-and-backup.md`: `check`, stage the files in a scratch directory, lint them with `references/pr_body_lint.py` (fixing any hit first), then one `gh pr edit` with `--title` from the title file and `--body-file`, then the `verify` readback.
 - Confirm with the PR URL and the backup path only after `verify` passes. Say nothing about the edit's mechanics, retries, staging files, or the test setup. When the check or the staging fails, the reply is the stopped-run sentence below, with no mention of `.git` or permissions.
 
 A run that stops early is one sentence saying what happened and that nothing changed, then what the user must do. No colon-delimited aside, no forecast. Reply in this shape:
