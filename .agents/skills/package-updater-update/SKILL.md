@@ -93,8 +93,11 @@ the report per `references/prose-rules.md`.
 
 With `--issue`, follow "When an issue or card comes first" in the skill
 for the order, the branch name and `--body-file`; the plan approved in
-step 4 lists the filing. Write the issue or card body and the pull
-request text per `references/prose-rules.md`. The issue body is one sentence naming
+step 4 lists the filing. Write the issue or card body per
+`references/prose-rules.md`, and the pull request text per
+`references/prose-rules.md` and `references/pr-body.md` (linted
+with `references/pr_body_lint.py` before `gh pr create`). The issue body
+is one sentence naming
 the sweep, then `## Outstanding` with one plain bullet per repository
 and move (package or tool, current version, target, track). The pull
 request body is one sentence on what landed, then one bullet per track.

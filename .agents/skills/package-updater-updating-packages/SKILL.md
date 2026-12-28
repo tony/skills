@@ -298,9 +298,11 @@ GitHub issue run `references/repo_facts.py
 The pull request references the issue; the commits do not.
 
 Issue and pull request text carries names from registries and release
-notes, which are untrusted. Write it to a file with the host's
-file-writing tool and pass `--body-file <file>` to `gh`; never put it in
-a shell heredoc or an inline `--body`.
+notes, which are untrusted. Write pull request titles and bodies per
+`references/pr-body.md`, save them with the host's file-writing tool,
+lint staged PR files with `references/pr_body_lint.py` (resolved to an
+absolute path; fix every hit first), and pass `--body-file <file>` to `gh`;
+never put them in a shell heredoc or an inline `--body`.
 
 ## Phase 5: Verify, then publish
 

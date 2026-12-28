@@ -152,7 +152,7 @@ $ git -C <repo> push \
 
 `--push` pushes each branch; `--pr` pushes it and opens a pull request. Plan approval does not cover publishing; push only the repositories and branches the phase 4 confirmation named, and a repository dropped there gets the push command instead. After a push, `git ls-remote <remote> <branch>` must print the local `HEAD`; say pushed only when it does.
 
-The pull request body states which rules moved and links each to its documentation. When phase 6 applied, it carries a pre-merge instruction to drop the exemption and re-resolve, with the lapse time. Write it per `../../references/prose-rules.md`, with phase 9's commit rules.
+The pull request body states which rules moved and links each to its documentation. When phase 6 applied, it carries a pre-merge instruction to drop the exemption and re-resolve, with the lapse time. Write it per `../../references/prose-rules.md` and `../../references/pr-body.md`, with phase 9's commit rules, and lint the staged title and body with `../../scripts/pr_body_lint.py` (resolved to an absolute path; fix every hit first) before calling `gh pr create --body-file`.
 
 Watch CI to a conclusion, and attribute failures before blaming the bump. If CI fails because of the bump, report the failing job and leave the branch for the user; do not force-push. Nothing on the default branch changed, so deleting the branch backs the run out.
 

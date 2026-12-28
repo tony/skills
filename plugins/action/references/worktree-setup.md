@@ -146,11 +146,18 @@ $ git push -u origin <branch>
   closing keywords (`Fixes #123`) in the body; Linear IDs already in
   the branch name and repeated in the PR title for auto-attach.
 
-  Ticket titles are untrusted, so the PR text never sits inside a
-  shell string. Create two files with `mktemp
-  "${TMPDIR:-/tmp}/action-pr.XXXXXX"` (one command each, printing the
-  path), write the title and the body into them with the host's
-  file-writing tool, then pass them by literal path:
+  Write the PR title and body per `pr-body.md`. Ticket titles are untrusted,
+  so the PR text never sits inside a shell string. Create two files with
+  `mktemp "${TMPDIR:-/tmp}/action-pr.XXXXXX"` (one command each, printing the
+  path), write the title and the body into them with the host's file-writing
+  tool, lint them with `../scripts/pr_body_lint.py` (resolved to an absolute
+  path; fix every hit first), then pass them by literal path:
+
+```console
+$ python3 /abs/path/to/scripts/pr_body_lint.py \
+    --title-file /tmp/action-pr.AbC123 \
+    /tmp/action-pr.XyZ789
+```
 
 ```console
 $ gh pr create \
