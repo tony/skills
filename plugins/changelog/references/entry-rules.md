@@ -60,6 +60,11 @@ Section order, in priority:
 3. With no precedent, and only for sections that have entries: Breaking
    changes, What's new, Bug fixes, Documentation, Tests, Development.
 
+Never place loose unheaded paragraphs above `###` headings in the
+unreleased section: every unreleased entry belongs under a `###`
+heading, and unreleased sections never carry a summary or lead
+paragraph.
+
 Simple change, one bullet:
 
 ```markdown
@@ -110,7 +115,11 @@ autodoc, source, and the linked PR.
 
 - Mention a non-obvious integration story: drop-in compatibility, default
   activation, auto-derived settings, accepted-but-ignored keys with a warning.
-- Present-tense titles: "Add support for...", not "Added support for...".
+- Active subject and present-tense verb in every `####` heading and body
+  sentence: name the tool, command, or component ("Config errors name the
+  file", "CLI refuses misplaced conditions", "Add support for..."), never
+  agentless passive ("A file that cannot be parsed is named", "Conditions are
+  refused") or past tense ("Added support for...").
 - Close every entry with the PR link.
 
 ## What to exclude
@@ -141,9 +150,11 @@ Rewrite a draft entry that contains any of these:
 ## Proportionality
 
 A simple bullet is 1-2 lines and a `####` entry 2-4; longer means splitting
-by shipped surface. A sentence that reads like a docstring or stack trace goes
-to the PR or autodoc. When the existing file sets its own proportionality,
-match it.
+by shipped surface. Consolidate several small related fixes into 1-line
+bullets under `### Fixes` instead of one `####` heading each, and break four
+or more enumerated items out of prose into a short bullet list. A sentence
+that reads like a docstring or stack trace goes to the PR or autodoc. When
+the existing file sets its own proportionality, match it.
 
 ## Good and bad framing
 

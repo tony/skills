@@ -159,7 +159,7 @@
         "references/python.md": "plugins/changelog/references/python.md",
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py"
       },
-      "bytes": 64259
+      "bytes": 64935
     },
     {
       "name": "changelog-refresh",
@@ -175,7 +175,7 @@
         "references/python.md": "plugins/changelog/references/python.md",
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py"
       },
-      "bytes": 63885
+      "bytes": 64561
     },
     {
       "name": "changelog-rewrite-aggressively",
@@ -192,7 +192,7 @@
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py",
         "references/rewrite.py": "plugins/changelog/scripts/rewrite.py"
       },
-      "bytes": 80122
+      "bytes": 80798
     },
     {
       "name": "commit",
