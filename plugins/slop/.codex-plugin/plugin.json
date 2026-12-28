@@ -1,6 +1,6 @@
 {
   "name": "slop",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Audit a branch's commits or a repo's tracked files for AI slop and brittle references, and UI code for LLM design smells; fix by fixup commits, atomic commits, or edits.",
   "author": {
     "name": "Tony Narlock",

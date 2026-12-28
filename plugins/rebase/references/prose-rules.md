@@ -22,8 +22,13 @@ Quoted material, code, logs, and fixed output templates are exempt.
   "cut deploy time from 40 to 4 minutes", not "improved efficiency".
 - Run the portability test: a sentence that could move unchanged to another
   project says nothing about this one. Cut it or replace it with a specific.
-- Use active voice with a real subject, and direct verbs: "decided", not "made
-  a decision"; "can", not "has the ability to".
+- Use active voice with a concrete actor and direct verbs: name the tool,
+  command, or component instead of agentless passive when omitting "we"
+  ("the CLI refuses", not "X is refused"; "decided", not "made a decision";
+  "can", not "has the ability to").
+- Keep each sentence to one idea (about 25 words or fewer). Break semicolon
+  chains and inline symbol piles: name the behavior instead of stringing many
+  backticked helpers into one sentence.
 - Repeat the right word. Rotating synonyms for one thing makes the reader ask
   whether they differ.
 - Show, don't label. Delete lines that call a point important, subtle, or
@@ -81,8 +86,15 @@ comes to", "in order to", "going forward", "let's dive in".
 
 - Prose and nested sections over tables, unless the data is a real matrix.
 - No headings over two-sentence sections. Bold only a term the reader must
-  not miss; never a bold label on every bullet, never bold mid-sentence.
-- Use bullets for parallel items, prose for an argument.
+  not miss; never bold mid-sentence, and never put a generic bold category
+  label on every bullet (`- **Performance:** ...`). On multi-sentence decision
+  or risk bullets in long documents, a short bold claim lead-in is allowed
+  when no reply template forbids bold.
+- Use bullets for parallel items, not paragraph containers: split a bullet
+  that needs three or more sentences or use sub-bullets. Use prose for an
+  argument.
+- Collapse bulky evidence (file manifests, long logs, wide benchmark
+  matrices) in `<details>` with a blank line after `</summary>`.
 - When the skill gives a reply shape, the reply is that shape filled in:
   nothing before its first line, nothing after its last.
 - Em dashes: none in short text, one or two in long text where a comma or

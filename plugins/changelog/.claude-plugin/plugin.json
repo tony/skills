@@ -1,7 +1,7 @@
 {
   "name": "changelog",
   "description": "Generate and maintain categorized changelog entries from branch commits and PR context.",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "author": {
     "name": "Tony Narlock",
     "email": "tony@git-pull.com"
