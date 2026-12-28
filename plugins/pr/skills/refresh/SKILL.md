@@ -46,7 +46,9 @@ Read the body section by section and classify every claim:
 - **Stale**: describes behavior, files, flags, or approaches the branch
   no longer contains, or misstates what it now does. Rewrite minimally,
   in the section's voice and format.
-- **Missing**: a change in the net diff the description omits. Add it to
+- **Missing**: a change in the net diff the description omits. Fold
+  additions for an already-listed file or behavior into its existing
+  bullet rather than appending a duplicate entry; otherwise add it to
   the section where it belongs, matching that section's format. Never
   create a section for it.
 - **Unverifiable**: hand-written content the diff cannot confirm:
@@ -57,7 +59,9 @@ Read the body section by section and classify every claim:
 
 Preserve section order and headings, link targets and text, images,
 badges, HTML comments, task-list check states, issue keywords
-(`Fixes #N`), and @-mentions.
+(`Fixes #N`), and @-mentions. If repeated edits have bloated a section
+past scannable length, note in the reply that `/pr:rewrite` can clean
+up the structure.
 
 ### 3. Ambiguity gate
 

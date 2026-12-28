@@ -73,8 +73,10 @@ Arguments:
 - `references/cooldown-exemption.md`: exempting one package from a resolver cooldown
 - `references/throwaway-worktree.md`: working on a branch in an isolated worktree
 - `references/prose-rules.md`: rules for commit, PR, and report prose
+- `references/pr-body.md`: shared pull-request structure, template-blending, and pre-create lint contract
 - `references/reply-shape.md`: the reply's sections, required facts, and templates
 - `scripts/default_delta.py`: per-rule finding delta between the configured rule set and the recommended default-set shape (measured in a scratch copy), that shape written into a repository with `--apply`, and the findings a version reports at locations a pre-bump snapshot lacked
+- `scripts/pr_body_lint.py`: pre-create linter for staged PR titles and bodies
 - `scripts/ruff_pins.py`: ruff pin sites in a tree, resolved versions from lockfiles compared with a target, and the time a resolver cooldown lapses, and the repositories in scope
 
 ## Prerequisites

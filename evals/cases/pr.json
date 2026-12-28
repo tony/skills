@@ -13,6 +13,14 @@
       {
         "prompt": "draft the PR description and create it with gh",
         "top_k": 1
+      },
+      {
+        "prompt": "we finished the QA fixes, open a pull request",
+        "top_k": 1
+      },
+      {
+        "prompt": "all checks pass after review, create a PR for this branch",
+        "top_k": 1
       }
     ],
     "negative": [

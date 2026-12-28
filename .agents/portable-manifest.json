@@ -9,6 +9,7 @@
       "bundled": {
         "references/authenticated-sources.md": "plugins/action/references/authenticated-sources.md",
         "references/implement-and-commit.md": "plugins/action/references/implement-and-commit.md",
+        "references/pr_body_lint.py": "plugins/action/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/action/references/prose-rules.md",
         "references/python.md": "plugins/action/references/python.md",
         "references/ticket-detection.md": "plugins/action/references/ticket-detection.md",
@@ -16,7 +17,7 @@
         "references/worktree-setup.md": "plugins/action/references/worktree-setup.md",
         "references/worktree_paths.py": "plugins/action/scripts/worktree_paths.py"
       },
-      "bytes": 52467
+      "bytes": 63180
     },
     {
       "name": "action-worktrees",
@@ -26,6 +27,7 @@
       "bundled": {
         "references/authenticated-sources.md": "plugins/action/references/authenticated-sources.md",
         "references/implement-and-commit.md": "plugins/action/references/implement-and-commit.md",
+        "references/pr_body_lint.py": "plugins/action/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/action/references/prose-rules.md",
         "references/python.md": "plugins/action/references/python.md",
         "references/ticket-detection.md": "plugins/action/references/ticket-detection.md",
@@ -33,7 +35,7 @@
         "references/worktree-setup.md": "plugins/action/references/worktree-setup.md",
         "references/worktree_paths.py": "plugins/action/scripts/worktree_paths.py"
       },
-      "bytes": 53719
+      "bytes": 64432
     },
     {
       "name": "agent-messaging-session-relay",
@@ -46,7 +48,7 @@
         "references/prose-rules.md": "plugins/agent-messaging/references/prose-rules.md",
         "references/relay.sh": "plugins/agent-messaging/scripts/relay.sh"
       },
-      "bytes": 63609
+      "bytes": 64367
     },
     {
       "name": "business-case-study-internal",
@@ -61,7 +63,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 116968
+      "bytes": 117726
     },
     {
       "name": "business-case-study-public",
@@ -78,7 +80,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 130118
+      "bytes": 130876
     },
     {
       "name": "business-pr-release",
@@ -93,7 +95,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 117396
+      "bytes": 118154
     },
     {
       "name": "business-report-leadership",
@@ -110,7 +112,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 131590
+      "bytes": 132348
     },
     {
       "name": "business-report-org-wide",
@@ -126,7 +128,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 125844
+      "bytes": 126602
     },
     {
       "name": "business-research",
@@ -143,7 +145,7 @@
         "references/provenance.md": "plugins/business/references/provenance.md",
         "references/python.md": "plugins/business/references/python.md"
       },
-      "bytes": 131155
+      "bytes": 131913
     },
     {
       "name": "changelog",
@@ -159,7 +161,7 @@
         "references/python.md": "plugins/changelog/references/python.md",
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py"
       },
-      "bytes": 63501
+      "bytes": 64935
     },
     {
       "name": "changelog-refresh",
@@ -175,7 +177,7 @@
         "references/python.md": "plugins/changelog/references/python.md",
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py"
       },
-      "bytes": 63127
+      "bytes": 64561
     },
     {
       "name": "changelog-rewrite-aggressively",
@@ -192,7 +194,7 @@
         "references/release_plan.py": "plugins/changelog/scripts/release_plan.py",
         "references/rewrite.py": "plugins/changelog/scripts/rewrite.py"
       },
-      "bytes": 79364
+      "bytes": 80798
     },
     {
       "name": "commit",
@@ -204,7 +206,7 @@
         "references/python.md": "plugins/commit/references/python.md",
         "references/sensitive.py": "plugins/commit/scripts/sensitive.py"
       },
-      "bytes": 24173
+      "bytes": 24931
     },
     {
       "name": "disk",
@@ -229,7 +231,7 @@
         "references/python.md": "plugins/disk/references/python.md",
         "references/virtual-disks.md": "plugins/disk/references/virtual-disks.md"
       },
-      "bytes": 47342
+      "bytes": 48100
     },
     {
       "name": "disk-usage",
@@ -247,7 +249,7 @@
         "references/survey.py": "plugins/disk/scripts/survey.py",
         "references/virtual-disks.md": "plugins/disk/references/virtual-disks.md"
       },
-      "bytes": 57844
+      "bytes": 58602
     },
     {
       "name": "double-check",
@@ -259,7 +261,7 @@
         "references/prose-rules.md": "plugins/double-check/references/prose-rules.md",
         "references/verification-contract.md": "plugins/double-check/references/verification-contract.md"
       },
-      "bytes": 14595
+      "bytes": 15353
     },
     {
       "name": "double-check-align",
@@ -271,7 +273,7 @@
         "references/prose-rules.md": "plugins/double-check/references/prose-rules.md",
         "references/verification-contract.md": "plugins/double-check/references/verification-contract.md"
       },
-      "bytes": 14107
+      "bytes": 14865
     },
     {
       "name": "gh-create-issue",
@@ -292,7 +294,7 @@
         "references/source-links.md": "plugins/gh/references/source-links.md",
         "references/source-pins.md": "plugins/gh/references/source-pins.md"
       },
-      "bytes": 78870
+      "bytes": 79628
     },
     {
       "name": "gh-rendered-markdown",
@@ -309,7 +311,7 @@
         "references/source-links.md": "plugins/gh/references/source-links.md",
         "references/source-pins.md": "plugins/gh/references/source-pins.md"
       },
-      "bytes": 60226
+      "bytes": 60984
     },
     {
       "name": "git-branch-redo-from-scratch",
@@ -328,7 +330,7 @@
         "references/rebuild-contract.md": "plugins/git-branch/references/rebuild-contract.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 78619
+      "bytes": 79377
     },
     {
       "name": "git-branch-soft-reset-and-recommit",
@@ -346,7 +348,7 @@
         "references/rebase-toolkit.md": "plugins/git-branch/references/rebase-toolkit.md",
         "references/split-mechanics.md": "plugins/git-branch/references/split-mechanics.md"
       },
-      "bytes": 71338
+      "bytes": 72096
     },
     {
       "name": "github-actions-bumping-github-actions",
@@ -360,11 +362,12 @@
         "references/fleet.py": "plugins/github-actions/scripts/fleet.py",
         "references/output-shapes.md": "plugins/github-actions/references/output-shapes.md",
         "references/pins.py": "plugins/github-actions/scripts/pins.py",
+        "references/pr_body_lint.py": "plugins/github-actions/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/github-actions/references/prose-rules.md",
         "references/python.md": "plugins/github-actions/references/python.md",
         "references/throwaway-worktree.md": "plugins/github-actions/references/throwaway-worktree.md"
       },
-      "bytes": 104919
+      "bytes": 115513
     },
     {
       "name": "github-actions-update-action",
@@ -378,11 +381,12 @@
         "references/fleet.py": "plugins/github-actions/scripts/fleet.py",
         "references/output-shapes.md": "plugins/github-actions/references/output-shapes.md",
         "references/pins.py": "plugins/github-actions/scripts/pins.py",
+        "references/pr_body_lint.py": "plugins/github-actions/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/github-actions/references/prose-rules.md",
         "references/python.md": "plugins/github-actions/references/python.md",
         "references/throwaway-worktree.md": "plugins/github-actions/references/throwaway-worktree.md"
       },
-      "bytes": 104106
+      "bytes": 114700
     },
     {
       "name": "github-actions-update-actions",
@@ -396,10 +400,11 @@
         "references/fleet.py": "plugins/github-actions/scripts/fleet.py",
         "references/output-shapes.md": "plugins/github-actions/references/output-shapes.md",
         "references/pins.py": "plugins/github-actions/scripts/pins.py",
+        "references/pr_body_lint.py": "plugins/github-actions/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/github-actions/references/prose-rules.md",
         "references/python.md": "plugins/github-actions/references/python.md"
       },
-      "bytes": 100076
+      "bytes": 110670
     },
     {
       "name": "goal-planner-audit",
@@ -417,7 +422,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59530
+      "bytes": 60288
     },
     {
       "name": "goal-planner-print",
@@ -435,7 +440,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59965
+      "bytes": 60723
     },
     {
       "name": "goal-planner-profile",
@@ -453,7 +458,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 59185
+      "bytes": 59943
     },
     {
       "name": "goal-planner-synthesize",
@@ -471,7 +476,7 @@
         "references/rendering.md": "plugins/goal-planner/references/rendering.md",
         "references/safeguards.md": "plugins/goal-planner/references/safeguards.md"
       },
-      "bytes": 60127
+      "bytes": 60885
     },
     {
       "name": "lean-tighten",
@@ -485,7 +490,7 @@
         "references/python.md": "plugins/lean/references/python.md",
         "references/scope.py": "plugins/lean/scripts/scope.py"
       },
-      "bytes": 22743
+      "bytes": 23501
     },
     {
       "name": "lean-trim-comments",
@@ -500,7 +505,7 @@
         "references/scope.py": "plugins/lean/scripts/scope.py",
         "references/tally.py": "plugins/lean/scripts/tally.py"
       },
-      "bytes": 33256
+      "bytes": 34014
     },
     {
       "name": "lean-writing",
@@ -513,7 +518,7 @@
         "references/lean-rubric.md": "plugins/lean/references/lean-rubric.md",
         "references/prose-rules.md": "plugins/lean/references/prose-rules.md"
       },
-      "bytes": 13548
+      "bytes": 14306
     },
     {
       "name": "merge-pr-merge-many",
@@ -526,7 +531,7 @@
         "references/prose-rules.md": "plugins/merge-pr/references/prose-rules.md",
         "references/python.md": "plugins/merge-pr/references/python.md"
       },
-      "bytes": 44416
+      "bytes": 45174
     },
     {
       "name": "merge-pr-merge-one",
@@ -539,7 +544,7 @@
         "references/prose-rules.md": "plugins/merge-pr/references/prose-rules.md",
         "references/python.md": "plugins/merge-pr/references/python.md"
       },
-      "bytes": 43249
+      "bytes": 44007
     },
     {
       "name": "model-cli-agy",
@@ -554,7 +559,7 @@
         "references/run_tier.py": "plugins/model-cli/scripts/run_tier.py",
         "references/tier_plan.py": "plugins/model-cli/scripts/tier_plan.py"
       },
-      "bytes": 48184
+      "bytes": 48942
     },
     {
       "name": "model-cli-codex",
@@ -569,7 +574,7 @@
         "references/run_tier.py": "plugins/model-cli/scripts/run_tier.py",
         "references/tier_plan.py": "plugins/model-cli/scripts/tier_plan.py"
       },
-      "bytes": 48404
+      "bytes": 49162
     },
     {
       "name": "model-cli-cursor",
@@ -584,7 +589,7 @@
         "references/run_tier.py": "plugins/model-cli/scripts/run_tier.py",
         "references/tier_plan.py": "plugins/model-cli/scripts/tier_plan.py"
       },
-      "bytes": 47525
+      "bytes": 48283
     },
     {
       "name": "package-updater-update",
@@ -595,13 +600,15 @@
         "references/commit-conventions.md": "plugins/package-updater/references/commit-conventions.md",
         "references/holds.md": "plugins/package-updater/references/holds.md",
         "references/plan_rules.py": "plugins/package-updater/scripts/plan_rules.py",
+        "references/pr-body.md": "plugins/package-updater/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/package-updater/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/package-updater/references/prose-rules.md",
         "references/python.md": "plugins/package-updater/references/python.md",
         "references/repo-scope.md": "plugins/package-updater/references/repo-scope.md",
         "references/repo_facts.py": "plugins/package-updater/scripts/repo_facts.py",
         "references/stopped-run.md": "plugins/package-updater/references/stopped-run.md"
       },
-      "bytes": 72997
+      "bytes": 85929
     },
     {
       "name": "package-updater-update-package",
@@ -622,7 +629,7 @@
         "references/stopped-run.md": "plugins/package-updater/references/stopped-run.md",
         "references/upstream-links.md": "plugins/package-updater/references/upstream-links.md"
       },
-      "bytes": 99516
+      "bytes": 100274
     },
     {
       "name": "package-updater-update-toolchain",
@@ -641,7 +648,7 @@
         "references/stopped-run.md": "plugins/package-updater/references/stopped-run.md",
         "references/upstream-links.md": "plugins/package-updater/references/upstream-links.md"
       },
-      "bytes": 93860
+      "bytes": 94618
     },
     {
       "name": "package-updater-updating-packages",
@@ -655,6 +662,8 @@
         "references/follow-ups.md": "plugins/package-updater/references/follow-ups.md",
         "references/holds.md": "plugins/package-updater/references/holds.md",
         "references/plan_rules.py": "plugins/package-updater/scripts/plan_rules.py",
+        "references/pr-body.md": "plugins/package-updater/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/package-updater/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/package-updater/references/prose-rules.md",
         "references/python.md": "plugins/package-updater/references/python.md",
         "references/repo-scope.md": "plugins/package-updater/references/repo-scope.md",
@@ -663,7 +672,7 @@
         "references/throwaway-worktree.md": "plugins/package-updater/references/throwaway-worktree.md",
         "references/upstream-links.md": "plugins/package-updater/references/upstream-links.md"
       },
-      "bytes": 115009
+      "bytes": 127983
     },
     {
       "name": "pr",
@@ -672,10 +681,13 @@
       ],
       "bundled": {
         "references/branch-context.md": "plugins/pr/references/branch-context.md",
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
+        "references/python.md": "plugins/pr/references/python.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 18307
+      "bytes": 34047
     },
     {
       "name": "pr-merge-commit",
@@ -686,7 +698,7 @@
         "references/branch-context.md": "plugins/pr/references/branch-context.md",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md"
       },
-      "bytes": 13760
+      "bytes": 14518
     },
     {
       "name": "pr-refresh",
@@ -700,7 +712,7 @@
         "references/python.md": "plugins/pr/references/python.md",
         "references/resolve-and-backup.md": "plugins/pr/references/resolve-and-backup.md"
       },
-      "bytes": 25281
+      "bytes": 26311
     },
     {
       "name": "pr-review-pr",
@@ -708,9 +720,11 @@
         "plugins/pr/skills/review-pr/SKILL.md"
       ],
       "bundled": {
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md"
       },
-      "bytes": 12137
+      "bytes": 25169
     },
     {
       "name": "pr-rewrite",
@@ -719,13 +733,15 @@
       ],
       "bundled": {
         "references/branch-context.md": "plugins/pr/references/branch-context.md",
+        "references/pr-body.md": "plugins/pr/references/pr-body.md",
         "references/pr_backup.py": "plugins/pr/scripts/pr_backup.py",
+        "references/pr_body_lint.py": "plugins/pr/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
         "references/python.md": "plugins/pr/references/python.md",
         "references/resolve-and-backup.md": "plugins/pr/references/resolve-and-backup.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 26641
+      "bytes": 39750
     },
     {
       "name": "pytest-optimizer",
@@ -749,7 +765,7 @@
         "templates/conftest_cache_snippet.py": "plugins/pytest-optimizer/templates/conftest_cache_snippet.py",
         "templates/pytest_optimizer_plugin.py": "plugins/pytest-optimizer/templates/pytest_optimizer_plugin.py"
       },
-      "bytes": 183246
+      "bytes": 184004
     },
     {
       "name": "pytest-optimizer-00-scan",
@@ -770,7 +786,7 @@
         "references/version-matrix.md": "plugins/pytest-optimizer/references/version-matrix.md",
         "templates/pytest_optimizer_plugin.py": "plugins/pytest-optimizer/templates/pytest_optimizer_plugin.py"
       },
-      "bytes": 174611
+      "bytes": 175369
     },
     {
       "name": "pytest-optimizer-01-benchmark",
@@ -789,7 +805,7 @@
         "references/safety-gates.md": "plugins/pytest-optimizer/references/safety-gates.md",
         "templates/pytest_optimizer_plugin.py": "plugins/pytest-optimizer/templates/pytest_optimizer_plugin.py"
       },
-      "bytes": 164273
+      "bytes": 165031
     },
     {
       "name": "pytest-optimizer-02-plan",
@@ -806,7 +822,7 @@
         "references/scoring-rubric.md": "plugins/pytest-optimizer/references/scoring-rubric.md",
         "templates/commit-message.tmpl": "plugins/pytest-optimizer/templates/commit-message.tmpl"
       },
-      "bytes": 133081
+      "bytes": 133839
     },
     {
       "name": "pytest-optimizer-03-execute",
@@ -823,7 +839,7 @@
         "references/python.md": "plugins/pytest-optimizer/references/python.md",
         "templates/pytest_optimizer_plugin.py": "plugins/pytest-optimizer/templates/pytest_optimizer_plugin.py"
       },
-      "bytes": 145255
+      "bytes": 146013
     },
     {
       "name": "rebase",
@@ -835,7 +851,7 @@
         "references/python.md": "plugins/rebase/references/python.md",
         "references/replay.py": "plugins/rebase/scripts/replay.py"
       },
-      "bytes": 34049
+      "bytes": 34807
     },
     {
       "name": "release-bump",
@@ -864,7 +880,7 @@
         "references/release-conventions.md": "plugins/release/references/release-conventions.md",
         "references/release_plan.py": "plugins/release/scripts/release_plan.py"
       },
-      "bytes": 94941
+      "bytes": 95699
     },
     {
       "name": "release-update-downstream-packages",
@@ -879,7 +895,7 @@
         "references/publish.py": "plugins/release/scripts/publish.py",
         "references/python.md": "plugins/release/references/python.md"
       },
-      "bytes": 105464
+      "bytes": 106222
     },
     {
       "name": "repo-skills-derive",
@@ -895,7 +911,7 @@
         "references/testing-skills.md": "plugins/repo-skills/references/testing-skills.md",
         "references/verification-gates.md": "plugins/repo-skills/references/verification-gates.md"
       },
-      "bytes": 75647
+      "bytes": 76405
     },
     {
       "name": "research-assess",
@@ -934,7 +950,7 @@
         "references/topic.py": "plugins/research/scripts/topic.py",
         "references/verify.md": "plugins/research/references/verify.md"
       },
-      "bytes": 258783
+      "bytes": 259541
     },
     {
       "name": "research-release",
@@ -971,7 +987,7 @@
         "references/python.md": "plugins/research/references/python.md",
         "references/reply-contract.md": "plugins/research/references/reply-contract.md"
       },
-      "bytes": 72089
+      "bytes": 72847
     },
     {
       "name": "research-verify",
@@ -1000,7 +1016,7 @@
         "references/user_stash.py": "plugins/respond/scripts/user_stash.py",
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md"
       },
-      "bytes": 80170
+      "bytes": 80928
     },
     {
       "name": "respond-check",
@@ -1018,7 +1034,7 @@
         "references/report-contract.md": "plugins/respond/references/report-contract.md",
         "references/screening-rubric.md": "plugins/respond/references/screening-rubric.md"
       },
-      "bytes": 60239
+      "bytes": 60997
     },
     {
       "name": "respond-goal",
@@ -1038,7 +1054,7 @@
         "references/verification-gates.md": "plugins/respond/references/verification-gates.md",
         "references/wait_pr.py": "plugins/respond/scripts/wait_pr.py"
       },
-      "bytes": 68251
+      "bytes": 69009
     },
     {
       "name": "ruff-bump",
@@ -1050,6 +1066,8 @@
         "references/default-rule-set.md": "plugins/ruff/references/default-rule-set.md",
         "references/default_delta.py": "plugins/ruff/scripts/default_delta.py",
         "references/pin-sites-and-gating.md": "plugins/ruff/references/pin-sites-and-gating.md",
+        "references/pr-body.md": "plugins/ruff/references/pr-body.md",
+        "references/pr_body_lint.py": "plugins/ruff/scripts/pr_body_lint.py",
         "references/prose-rules.md": "plugins/ruff/references/prose-rules.md",
         "references/python.md": "plugins/ruff/references/python.md",
         "references/release-triage.md": "plugins/ruff/references/release-triage.md",
@@ -1057,7 +1075,7 @@
         "references/ruff_pins.py": "plugins/ruff/scripts/ruff_pins.py",
         "references/throwaway-worktree.md": "plugins/ruff/references/throwaway-worktree.md"
       },
-      "bytes": 82702
+      "bytes": 95700
     },
     {
       "name": "scholar-annotate",
@@ -1071,7 +1089,7 @@
         "references/python.md": "plugins/scholar/references/python.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 67129
+      "bytes": 67887
     },
     {
       "name": "scholar-ask",
@@ -1085,7 +1103,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 68536
+      "bytes": 69294
     },
     {
       "name": "scholar-compare",
@@ -1099,7 +1117,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 68553
+      "bytes": 69311
     },
     {
       "name": "scholar-contest",
@@ -1117,7 +1135,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 86660
+      "bytes": 87418
     },
     {
       "name": "scholar-distill",
@@ -1132,7 +1150,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 71420
+      "bytes": 72178
     },
     {
       "name": "scholar-extract",
@@ -1149,7 +1167,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 87610
+      "bytes": 88368
     },
     {
       "name": "scholar-gather",
@@ -1166,7 +1184,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 86047
+      "bytes": 86805
     },
     {
       "name": "scholar-ontology",
@@ -1183,7 +1201,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 77262
+      "bytes": 78020
     },
     {
       "name": "scholar-render",
@@ -1198,7 +1216,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 71546
+      "bytes": 72304
     },
     {
       "name": "scholar-revise",
@@ -1212,7 +1230,7 @@
         "references/stage-gates.md": "plugins/scholar/references/stage-gates.md",
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py"
       },
-      "bytes": 69070
+      "bytes": 69828
     },
     {
       "name": "scholar-verify",
@@ -1230,7 +1248,7 @@
         "references/term_metrics.py": "plugins/scholar/scripts/term_metrics.py",
         "references/verify_report.py": "plugins/scholar/scripts/verify_report.py"
       },
-      "bytes": 102464
+      "bytes": 103222
     },
     {
       "name": "self-improvement-apply",
@@ -1242,7 +1260,7 @@
         "references/python.md": "plugins/self-improvement/references/python.md",
         "references/sweep.py": "plugins/self-improvement/scripts/sweep.py"
       },
-      "bytes": 51195
+      "bytes": 51953
     },
     {
       "name": "self-improvement-sweep",
@@ -1256,7 +1274,7 @@
         "references/sweep.py": "plugins/self-improvement/scripts/sweep.py",
         "references/worked-example-spike.md": "plugins/self-improvement/references/worked-example-spike.md"
       },
-      "bytes": 67749
+      "bytes": 68507
     },
     {
       "name": "situate",
@@ -1272,7 +1290,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41436
+      "bytes": 42194
     },
     {
       "name": "situate-brief",
@@ -1287,7 +1305,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 35855
+      "bytes": 36613
     },
     {
       "name": "situate-refocus",
@@ -1302,7 +1320,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 39699
+      "bytes": 40457
     },
     {
       "name": "situate-situational-awareness",
@@ -1318,7 +1336,7 @@
         "references/report-shape.md": "plugins/situate/references/report-shape.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 41021
+      "bytes": 41779
     },
     {
       "name": "situate-what",
@@ -1333,7 +1351,7 @@
         "references/python.md": "plugins/situate/references/python.md",
         "references/situation-sweep.md": "plugins/situate/references/situation-sweep.md"
       },
-      "bytes": 38534
+      "bytes": 39292
     },
     {
       "name": "skill-style",
@@ -1348,7 +1366,7 @@
         "references/skill-rubric.md": "plugins/skill-style/references/skill-rubric.md",
         "references/skill_diff.py": "plugins/skill-style/scripts/skill_diff.py"
       },
-      "bytes": 47629
+      "bytes": 48387
     },
     {
       "name": "slop-deslop",
@@ -1368,7 +1386,7 @@
         "references/slop_detect.py": "plugins/slop/scripts/slop_detect.py",
         "references/verification-gates.md": "plugins/slop/references/verification-gates.md"
       },
-      "bytes": 96852
+      "bytes": 97610
     },
     {
       "name": "slop-deslop-ui",
@@ -1380,7 +1398,7 @@
         "references/ui-smells.md": "plugins/slop/references/ui-smells.md",
         "references/verification-gates.md": "plugins/slop/references/verification-gates.md"
       },
-      "bytes": 26159
+      "bytes": 26917
     },
     {
       "name": "slop-scan",
@@ -1398,7 +1416,7 @@
         "references/slop_detect.py": "plugins/slop/scripts/slop_detect.py",
         "references/verification-gates.md": "plugins/slop/references/verification-gates.md"
       },
-      "bytes": 96351
+      "bytes": 97109
     },
     {
       "name": "spike-bakeoff",
@@ -1413,7 +1431,7 @@
         "references/spike.sh": "plugins/spike/scripts/spike.sh",
         "references/verification-gates.md": "plugins/spike/references/verification-gates.md"
       },
-      "bytes": 50596
+      "bytes": 51354
     },
     {
       "name": "spike-probe",
@@ -1427,7 +1445,7 @@
         "references/spike.sh": "plugins/spike/scripts/spike.sh",
         "references/verification-gates.md": "plugins/spike/references/verification-gates.md"
       },
-      "bytes": 43274
+      "bytes": 44032
     },
     {
       "name": "spike-ratchet",
@@ -1442,7 +1460,7 @@
         "references/spike.sh": "plugins/spike/scripts/spike.sh",
         "references/verification-gates.md": "plugins/spike/references/verification-gates.md"
       },
-      "bytes": 51076
+      "bytes": 51834
     },
     {
       "name": "tailwind-spacing-audit",
@@ -1455,7 +1473,7 @@
         "references/prose-rules.md": "plugins/tailwind/references/prose-rules.md",
         "references/python.md": "plugins/tailwind/references/python.md"
       },
-      "bytes": 41007
+      "bytes": 41765
     },
     {
       "name": "tdd-fix",
@@ -1470,7 +1488,7 @@
         "references/stash_roundtrip.py": "plugins/tdd/scripts/stash_roundtrip.py",
         "references/xfail-mechanisms.md": "plugins/tdd/references/xfail-mechanisms.md"
       },
-      "bytes": 34007
+      "bytes": 34765
     },
     {
       "name": "tdd-xfail",
@@ -1485,7 +1503,7 @@
         "references/stash_roundtrip.py": "plugins/tdd/scripts/stash_roundtrip.py",
         "references/xfail-mechanisms.md": "plugins/tdd/references/xfail-mechanisms.md"
       },
-      "bytes": 39337
+      "bytes": 40095
     },
     {
       "name": "terraform-bump-provider",
@@ -1500,7 +1518,7 @@
         "references/prose-rules.md": "plugins/terraform/references/prose-rules.md",
         "references/python.md": "plugins/terraform/references/python.md"
       },
-      "bytes": 60671
+      "bytes": 61429
     },
     {
       "name": "terraform-bump-terraform",
@@ -1515,7 +1533,7 @@
         "references/prose-rules.md": "plugins/terraform/references/prose-rules.md",
         "references/python.md": "plugins/terraform/references/python.md"
       },
-      "bytes": 60706
+      "bytes": 61464
     },
     {
       "name": "terraform-bumping-terraform",
@@ -1528,7 +1546,7 @@
         "references/prose-rules.md": "plugins/terraform/references/prose-rules.md",
         "references/python.md": "plugins/terraform/references/python.md"
       },
-      "bytes": 43379
+      "bytes": 44137
     },
     {
       "name": "terraform-refresh-lock",
@@ -1542,7 +1560,7 @@
         "references/prose-rules.md": "plugins/terraform/references/prose-rules.md",
         "references/python.md": "plugins/terraform/references/python.md"
       },
-      "bytes": 47356
+      "bytes": 48114
     },
     {
       "name": "ticket-draft",
@@ -1555,7 +1573,7 @@
         "references/python.md": "plugins/ticket/references/python.md",
         "references/resolve.md": "plugins/ticket/references/resolve.md"
       },
-      "bytes": 24529
+      "bytes": 25287
     },
     {
       "name": "ticket-rebuild",
@@ -1568,7 +1586,7 @@
         "references/python.md": "plugins/ticket/references/python.md",
         "references/resolve.md": "plugins/ticket/references/resolve.md"
       },
-      "bytes": 27045
+      "bytes": 27803
     },
     {
       "name": "voice-phrase",
@@ -1578,7 +1596,7 @@
       "bundled": {
         "references/prose-rules.md": "plugins/voice/references/prose-rules.md"
       },
-      "bytes": 8346
+      "bytes": 9104
     },
     {
       "name": "weave-architecture",
@@ -1596,7 +1614,7 @@
         "references/python.md": "plugins/weave/references/python.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 221124
+      "bytes": 221882
     },
     {
       "name": "weave-ask",
@@ -1616,7 +1634,7 @@
         "references/python.md": "plugins/weave/references/python.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 225787
+      "bytes": 226545
     },
     {
       "name": "weave-brainstorm",
@@ -1634,7 +1652,7 @@
         "references/variants.md": "plugins/weave/references/variants.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 209054
+      "bytes": 209812
     },
     {
       "name": "weave-brainstorm-and-refine",
@@ -1654,7 +1672,7 @@
         "references/variants.md": "plugins/weave/references/variants.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 227300
+      "bytes": 228058
     },
     {
       "name": "weave-execute",
@@ -1672,7 +1690,7 @@
         "references/python.md": "plugins/weave/references/python.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 219329
+      "bytes": 220087
     },
     {
       "name": "weave-fix-review",
@@ -1687,7 +1705,7 @@
         "references/prose-rules.md": "plugins/weave/references/prose-rules.md",
         "references/python.md": "plugins/weave/references/python.md"
       },
-      "bytes": 181424
+      "bytes": 182182
     },
     {
       "name": "weave-plan",
@@ -1705,7 +1723,7 @@
         "references/python.md": "plugins/weave/references/python.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 220099
+      "bytes": 220857
     },
     {
       "name": "weave-prompt",
@@ -1723,7 +1741,7 @@
         "references/python.md": "plugins/weave/references/python.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 218954
+      "bytes": 219712
     },
     {
       "name": "weave-refine",
@@ -1742,7 +1760,7 @@
         "references/refine.md": "plugins/weave/references/results/refine.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 223844
+      "bytes": 224602
     },
     {
       "name": "weave-review",
@@ -1762,7 +1780,7 @@
         "references/review.md": "plugins/weave/references/results/review.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 235776
+      "bytes": 236534
     },
     {
       "name": "weave-serene-bliss",
@@ -1783,7 +1801,7 @@
         "references/variants.md": "plugins/weave/references/variants.md",
         "references/worker-backends.md": "plugins/weave/references/worker-backends.md"
       },
-      "bytes": 232193
+      "bytes": 232951
     }
   ],
   "duplication": {
@@ -1862,6 +1880,7 @@
     "plugins/github-actions/references/python.md": 3,
     "plugins/github-actions/scripts/fleet.py": 3,
     "plugins/github-actions/scripts/pins.py": 3,
+    "plugins/github-actions/scripts/pr_body_lint.py": 3,
     "plugins/lean/references/handoff.md": 3,
     "plugins/lean/references/prose-rules.md": 3,
     "plugins/model-cli/references/dispatch.md": 3,
@@ -1874,6 +1893,9 @@
     "plugins/package-updater/references/ecosystems.md": 3,
     "plugins/package-updater/references/holds.md": 3,
     "plugins/package-updater/references/upstream-links.md": 3,
+    "plugins/pr/references/pr-body.md": 3,
+    "plugins/pr/references/python.md": 3,
+    "plugins/pr/scripts/pr_body_lint.py": 3,
     "plugins/pytest-optimizer/references/heuristic-catalog.md": 3,
     "plugins/release/references/python.md": 3,
     "plugins/respond/references/feedback-sources.md": 3,
@@ -1901,6 +1923,7 @@
     "plugins/action/references/ticket-detection.md": 2,
     "plugins/action/references/verification-gates.md": 2,
     "plugins/action/references/worktree-setup.md": 2,
+    "plugins/action/scripts/pr_body_lint.py": 2,
     "plugins/action/scripts/worktree_paths.py": 2,
     "plugins/business/references/evidence.md": 2,
     "plugins/disk/references/agent-history.md": 2,
@@ -1936,7 +1959,8 @@
     "plugins/merge-pr/references/python.md": 2,
     "plugins/merge-pr/scripts/merge_pr.py": 2,
     "plugins/package-updater/references/follow-ups.md": 2,
-    "plugins/pr/references/python.md": 2,
+    "plugins/package-updater/references/pr-body.md": 2,
+    "plugins/package-updater/scripts/pr_body_lint.py": 2,
     "plugins/pr/references/resolve-and-backup.md": 2,
     "plugins/pr/references/template-resolution.md": 2,
     "plugins/pr/scripts/pr_backup.py": 2,
@@ -2042,12 +2066,14 @@
     "plugins/ruff/references/cooldown-exemption.md": 1,
     "plugins/ruff/references/default-rule-set.md": 1,
     "plugins/ruff/references/pin-sites-and-gating.md": 1,
+    "plugins/ruff/references/pr-body.md": 1,
     "plugins/ruff/references/prose-rules.md": 1,
     "plugins/ruff/references/python.md": 1,
     "plugins/ruff/references/release-triage.md": 1,
     "plugins/ruff/references/reply-shape.md": 1,
     "plugins/ruff/references/throwaway-worktree.md": 1,
     "plugins/ruff/scripts/default_delta.py": 1,
+    "plugins/ruff/scripts/pr_body_lint.py": 1,
     "plugins/ruff/scripts/ruff_pins.py": 1,
     "plugins/scholar/.claude-plugin/plugin.json": 1,
     "plugins/scholar/scripts/verify_report.py": 1,
@@ -2179,8 +2205,12 @@
       "slop-scan"
     ],
     "docs/pull_request_template.md": [
+      "package-updater-update",
+      "package-updater-updating-packages",
       "pr",
-      "pr-rewrite"
+      "pr-review-pr",
+      "pr-rewrite",
+      "ruff-bump"
     ]
   },
   "unresolved_host_commands": {

@@ -21,10 +21,12 @@ that repository and inventory it again. Do not edit by line number.
 The subject and body follow the project's own conventions from its AGENTS.md
 or CLAUDE.md. The body says what changed upstream, what it means for this
 repository, and links every major release in the span. Write the commit
-message, and any pull-request title and body, per `prose-rules.md`. No
-`Co-Authored-By`, no "Generated with" or other tool trailer, no emoji, and
-no mention of that rule in the reply. `dependabot-closeout.md` holds the
-rule on citing dependabot.
+message per `prose-rules.md`, and any pull-request title and body per
+`prose-rules.md` and `pr-body.md` (linting staged PR files with
+`./pr_body_lint.py`, resolved to an absolute path, before calling
+`gh pr create`). No `Co-Authored-By`, no "Generated with" or other tool
+trailer, no emoji, and no mention of that rule in the reply.
+`dependabot-closeout.md` holds the rule on citing dependabot.
 
 ## Commit
 

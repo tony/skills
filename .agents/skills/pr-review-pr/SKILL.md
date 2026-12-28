@@ -14,8 +14,8 @@ metadata:
 # Review PR Description
 
 Evaluate an existing PR description against the section patterns
-the `pr` skill writes and suggest concrete improvements. Write the report per
-`references/prose-rules.md`.
+the `pr` skill writes and `references/pr-body.md`, and suggest concrete
+improvements. Write the report per `references/prose-rules.md`.
 
 Target PR: $ARGUMENTS
 
@@ -84,8 +84,8 @@ decisions section.
 
 - Structure: `## Summary`, `## Changes`, `## Test plan` headings where the change size warrants them.
 - Proportionality: a small fix does not carry 20 bullets, and a large feature is not one sentence.
-- Summary bullets: each opens with an impact verb (Fix, Add, Remove, Replace, Migrate) in plain text. Flag a bold label on every bullet; bold only a term the reader must not miss.
-- Tables: only matrix-shaped data (renames, parameter maps, environment matrices) belongs in a table; prose or bullets for the rest.
+- Summary bullets: each opens with an impact verb (Fix, Add, Remove, Replace, Migrate) in plain text. Flag a generic bold label on every bullet, passive voice where an active subject reads clearer, and multi-sentence or symbol-packed bullets across any section.
+- Tables and `<details>`: only matrix-shaped data (renames, parameter maps, environment matrices) belongs in a table; prose or bullets for the rest. Flag uncollapsed file manifests, long logs, or wide benchmark matrices that belong in `<details>`.
 - Code blocks: one command per block, no comments inside, explanation outside.
 - Test plan: a checklist whose items say what is validated, not only the command. Suggest items as `- [ ]`; never suggest `- [x]`, since you did not run them.
 - Design decisions: non-trivial changes explain their trade-offs.

@@ -81,6 +81,7 @@ Both commands share runtime procedures:
 - `worktree-setup.md`: Worktree and branch setup, exit axis, teardown.
 - `implement-and-commit.md`: Per-unit implement, gate, and commit procedure.
 - `prose-rules.md`: Writing rules for reports, commits, and PR text.
+- `pr-body.md`: Shared pull-request structure, template-blending, and pre-create lint contract (`scripts/pr_body_lint.py`).
 - `verification-gates.md`: Quality-gate and CI discovery.
 
 Both skills pre-approve Bash, Edit, and Write while reading pasted ticket
