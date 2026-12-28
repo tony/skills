@@ -39,8 +39,11 @@ an interactive question tool, use this skill section patterns.
 
 ## Blending
 
-A template supplies the structure: its sections, order, and headings
-stay verbatim, including HTML comments and checklists. The this skill patterns
-(verb-first Summary bullets, proportionality, the What-not-to-include list)
-fill the content inside that structure. Add a section the template lacks
-only when the diff clearly warrants it.
+A template supplies the structure: keep its sections, order, headings, and
+checklists, and strip placeholder HTML comments and prompt parentheticals when
+filling them. When one template prompt holds several failures or gates, use
+nested sub-bullets instead of packing them into a single line. The this skill
+patterns (lead + verb-first Summary bullets, short bullets across sections,
+proportionality, the What-not-to-include list) fill the content inside that
+structure. Add a section the template lacks only when the diff clearly
+warrants it.

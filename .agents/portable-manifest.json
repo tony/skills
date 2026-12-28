@@ -675,7 +675,7 @@
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 19065
+      "bytes": 19640
     },
     {
       "name": "pr-merge-commit",
@@ -710,7 +710,7 @@
       "bundled": {
         "references/prose-rules.md": "plugins/pr/references/prose-rules.md"
       },
-      "bytes": 12895
+      "bytes": 13092
     },
     {
       "name": "pr-rewrite",
@@ -725,7 +725,7 @@
         "references/resolve-and-backup.md": "plugins/pr/references/resolve-and-backup.md",
         "references/template-resolution.md": "plugins/pr/references/template-resolution.md"
       },
-      "bytes": 27399
+      "bytes": 27606
     },
     {
       "name": "pytest-optimizer",

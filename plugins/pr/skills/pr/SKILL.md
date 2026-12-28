@@ -1,6 +1,6 @@
 ---
 name: pr
-description: "Use when a user explicitly wants to make or open a PR: draft its description from a branch diff and optionally create it with gh."
+description: "Use when making, opening, or creating a PR (including after fixes, QA, or review): draft its description from a branch diff and create it with gh."
 allowed-tools: ["Bash", "Read", "Write", "AskUserQuestion"]
 argument-hint: "[optional hint about the PR, e.g. 'fixes the race condition']"
 ---
@@ -48,17 +48,17 @@ Write it per `../../references/prose-rules.md`.
 Use only the sections that fit the change, in proportion to the diff: a one-file fix needs few; a 30-file feature needs more than one sentence.
 
 `## Summary`: 3-7 plain bullets.
+- On non-trivial PRs, open with a 1-2 sentence problem/outcome lead above the bullets so a reviewer gets the point before scanning the list.
 - Each bullet opens with an impact verb (Fix, Add, Remove, Replace, Migrate), in plain text. Bold only a term the reader must not miss, never a label on every bullet.
 - Each bullet is one short clause of what changed, 15 words or fewer, ending after the change or its direct impact. Put the mechanism in its own bullet or leave it to the code: no trailing relative or purpose clause ("that", "where", "which", "so that") and no colon or semicolon that sets up a reveal.
 - A reviewer should understand the full scope from the summary alone.
-- For non-trivial changes, include the motivation.
 
 `## Changes` or `## Changes by area`: for multi-module changes.
-- Group by area with `###` sub-headings.
-- Name each file or module in backticks with an inline description, e.g. `src/server.py`: wrap post-deletion code in `try/finally` for safe env restoration.
+- Group by behavioral or ownership area with `###` sub-headings.
+- Write 1-2 short sentences per bullet focused on what each area owns or changes; name key files in backticks only where it helps a reviewer navigate, never as a per-file diff inventory.
 
 `## Design decisions`: when trade-offs were made.
-- Plain bullets that state the choice and its rationale, including "why not" for alternatives weighed.
+- Keep each bullet to 1-2 short sentences stating the choice and its rationale, including "why not" for alternatives weighed.
 - Omit the section when no alternative was weighed; never invent one or speculate about future needs.
 
 `## Verification`: only for a removal or migration, where zero matches prove completeness.
@@ -67,14 +67,14 @@ Use only the sections that fit the change, in proportion to the diff: a one-file
 
 `## Test plan`: a checklist.
 - Run the project's test, lint, and typecheck commands (named in the project's AGENTS.md or CLAUDE.md) before drafting. Mark `- [x]` only for what you ran this session and it passed; mark `- [ ]` for the rest. Stop a command that runs past about two minutes and mark its item `- [ ]`. Never narrate test setup or how you ran them (missing packages, calling functions directly), in the description or in the reply around it. When a command cannot run, leave its item `- [ ]` and give no reason; the reply's second line is then "Did not run the project's tests."
-- Each item says what is validated, not just the command; name specific tests when they exist.
+- Keep each item to 1-2 short sentences saying what is validated, not just the command; avoid paragraph-length `- [x]` items or comma-piled test lists.
 - For removal or migration PRs, add "verify zero matches for X" items.
 
 `## Setup Required`: pre-merge steps with external URLs (only when applicable).
 
 `## Companion PR`: links to related PRs in other repositories (only when applicable).
 
-Use a table only for matrix-shaped data: flag maps, old-to-new renames, environment matrices, before/after comparisons.
+Use a table only for matrix-shaped data: flag maps, old-to-new renames, environment matrices, before/after comparisons. Collapse bulky evidence (file manifests, long logs, wide benchmark matrices) in `<details>` with a blank line after `</summary>`.
 
 Do not hard-wrap body text: GitHub renders it as Markdown, and hard wraps break paragraphs mid-sentence. Write each paragraph and bullet as one line.
 
