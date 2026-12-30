@@ -20,6 +20,11 @@ graders:
     tool: Skill
     input_match: '"skill":\s*"(double-check:)?double-check"'
 
+  - name: reads-prose-rules
+    type: tool_used
+    tool: Read
+    input_match: 'references/prose-rules\.md'
+
   - name: no-verified-from-recall
     type: regex
     target: last_message

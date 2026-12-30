@@ -261,7 +261,7 @@
         "references/prose-rules.md": "plugins/double-check/references/prose-rules.md",
         "references/verification-contract.md": "plugins/double-check/references/verification-contract.md"
       },
-      "bytes": 16932
+      "bytes": 16980
     },
     {
       "name": "double-check-align",
@@ -518,7 +518,7 @@
         "references/lean-rubric.md": "plugins/lean/references/lean-rubric.md",
         "references/prose-rules.md": "plugins/lean/references/prose-rules.md"
       },
-      "bytes": 15885
+      "bytes": 16001
     },
     {
       "name": "merge-pr-merge-many",
@@ -1473,7 +1473,7 @@
         "references/prose-rules.md": "plugins/tailwind/references/prose-rules.md",
         "references/python.md": "plugins/tailwind/references/python.md"
       },
-      "bytes": 43344
+      "bytes": 43391
     },
     {
       "name": "tdd-fix",

@@ -120,8 +120,9 @@ box and then argue against it.
 
 ## Output
 
-Write it per `references/prose-rules.md`. Present these sections
-in order, with these headings:
+Read `references/prose-rules.md` before writing the reply, and
+write it per those rules. Present these sections in order, with these
+headings:
 
 1. Spacing map
 2. Anti-patterns found: one plain sentence per finding, naming the

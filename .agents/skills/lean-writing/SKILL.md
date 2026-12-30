@@ -15,9 +15,10 @@ cleaned up later.
 
 ## Moves
 
-- Write per `references/prose-rules.md`: lead with the result,
-  state current truth rather than the journey, and cut its listed words
-  and patterns.
+- Read `references/prose-rules.md` before drafting, a one-paragraph
+  rewrite included: the cut lists and the reader-effort review live
+  there. Write per it: lead with the result, state current truth rather
+  than the journey, and cut its listed words and patterns.
 - Preserve what `references/lean-rubric.md` lists when editing
   existing text: links, citations, anchors, warnings, and comments that
   document an invariant or a "why".

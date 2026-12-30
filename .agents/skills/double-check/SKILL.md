@@ -45,7 +45,8 @@ no verdict legend, no *as noted above*, unless the user explicitly asks
 for a comparison ("what changed between v1 and v2?"); then produce the
 delta they asked for. State each quantity itself ("the same 2 seconds
 each time"), never as a contrast with another claim ("flat, not
-exponential"). Write it per `references/prose-rules.md`.
+exponential"). Read `references/prose-rules.md` before writing
+the answer, and write it per those rules.
 
 When a narrow request ("are you sure about X?") scopes the answer to X,
 still append facts the question's subject depends on that you found
