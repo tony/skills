@@ -1,7 +1,7 @@
 {
   "name": "voice",
   "description": "Write or rephrase copy for the reader who will use it, from a brief of who they are, what they came to do, where it renders, when they arrive, and why it matters.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Tony Narlock",
     "email": "tony@git-pull.com"

@@ -1,6 +1,6 @@
 {
   "name": "commit",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Create git commits following project conventions with format enforcement and safety checks.",
   "author": {
     "name": "Tony Narlock",

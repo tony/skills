@@ -233,7 +233,10 @@ you describe it, and a doctest that runs is also a test.
 
 Treat AI slop as **review-hostile noise**, not as proof that text or
 code is wrong. The goal is to maximize information density by removing
-artifacts that make the repository harder to trust or navigate.
+artifacts that make the repository harder to trust or navigate. Density
+never justifies cutting a connection the reader would have to rebuild:
+"Minimize reader effort" in
+[shared/prose-rules.md](../shared/prose-rules.md) takes precedence.
 
 ### The anti-slop rubric
 
