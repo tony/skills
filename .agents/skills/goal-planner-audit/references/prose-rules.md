@@ -6,12 +6,48 @@ Quoted material, code, logs, and fixed output templates are exempt.
 
 ## Contents
 
+- Minimize reader effort
 - Lead and density
 - Cut these words
 - Cut these patterns
 - Keep out of the record
 - Formatting
 - Check before sending
+
+## Minimize reader effort
+
+Never make the reader reconstruct a connection the writer already knows. State
+it where the reader needs it.
+
+Assume the reader has the appropriate subject expertise but none of the
+author's unstated context.
+
+Before delivering any writing, perform an adversarial review for unnecessary
+reader effort. Reject passages that require the reader to:
+
+- Search surrounding paragraphs for missing context.
+- Resolve ambiguous references.
+- Mentally execute code to understand an explanation.
+- Match unlabeled values to their meanings.
+- Reconstruct relationships between separate statements.
+- Perform calculations the writer could provide.
+- Translate implementation details into practical benefits.
+- Infer why something matters or what follows from it.
+- Guess what the author intended to communicate.
+
+For every passage, attempt to complete this sentence: "To understand this, the
+reader has to ______." If the blank identifies avoidable work the writer could
+have performed, reject and rewrite the passage.
+
+Preserve technical precision, meaningful detail, and the reader's assumed
+expertise. Eliminate unnecessary inference, backtracking, and interpretation.
+
+Optimize for total reader effort, even when doing so requires additional words.
+When this section conflicts with a rule below that shortens text, such as the
+sentence limit, keep the words that state the connection. A skill's fixed reply
+shape and its length limits still hold.
+
+Repeat until the writing passes.
 
 ## Lead and density
 
@@ -106,7 +142,8 @@ comes to", "in order to", "going forward", "let's dive in".
 2. Does every sentence pass the portability test?
 3. Is any banned word, pattern, or record item above still present?
 4. Is every number, name, and source real and checkable?
-5. Would a sharp colleague read it aloud without wincing?
+5. Does every passage pass the reader-effort review?
+6. Would a sharp colleague read it aloud without wincing?
 
 Patterns adapted from
 [no-ai-slop](https://github.com/petergyang/no-ai-slop/blob/000650b/skills/no-ai-slop/SKILL.md)

@@ -1,6 +1,6 @@
 {
   "name": "agent-messaging",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Message a Claude Code session or Codex thread, verify delivery, and audit incoming message origins.",
   "author": {
     "name": "Tony Narlock",

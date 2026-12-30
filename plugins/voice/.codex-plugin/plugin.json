@@ -1,6 +1,6 @@
 {
   "name": "voice",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Write or rephrase copy for the reader who will use it, from a brief of who they are, what they came to do, where it renders, when they arrive, and why it matters.",
   "author": {
     "name": "Tony Narlock",
